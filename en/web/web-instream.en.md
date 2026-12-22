@@ -45,7 +45,7 @@ Choose Player SDK type for tag options. Click "Enable for live traffic" if your 
 <img src="{{site.imgurl}}/instream_18.png" alt="" class="width-600"/>
 Edit your tag parameters. Description URL is required. Please fill in with the URL of the page that you will put your video player.
 <img src="{{site.imgurl}}/instream_19.png" alt="" class="width-600"/>
-Click `Continue` to generate tag. Please add the tag to your App Project for your In-stream Video Ad request.
+Click `Continue` to generate tag. Please add the tag to the ad request of your video player (IMA SDK) for your In-stream Video Ad request.
 <img src="{{site.imgurl}}/instream_20.png" alt="" class="width-600"/>
 
 ## Create a Line Item for In-stream Video Ad
@@ -90,7 +90,7 @@ Besides of integrate Vpon In-stream Video Ad with Google Ad Manager, you can als
 
 [Vpon PDMKT Team]: mailto:partner.service@vpon.com
 [Google IMA SDK]: https://developers.google.com/interactive-media-ads/docs/sdks/html5/
-[Prerequisites]: {{site.baseurl}}/android/instream/#prerequisites
-[Advanced Setting]: {{site.baseurl}}/android/instream/#s2s
+[Prerequisites]: {{site.baseurl}}/web/instream/#prerequisites
+[Advanced Setting]: {{site.baseurl}}/web/instream/#s2s
 [Vpon In-stream Video Ad Guideline]: {{site.dnldurl}}/Vpon_In_stream_Video_Ad_Guideline.pdf
 [Overview of video fallback]: https://support.google.com/admanager/answer/3007370?hl=en

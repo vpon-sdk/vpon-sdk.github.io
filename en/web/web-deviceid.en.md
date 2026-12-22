@@ -47,7 +47,7 @@ Take Banner Ad as an example, please refer to the sample code below and create a
 ```
 
 >**Note:**
->* Please replace the Banner ID with your own one
+>* Please replace `License Key` with the License Key of your placement on the Vpon dashboard
 >* Please disable `Serve as SafeFrame` for this creative
 >* For Google Ad Manager Macro, please refer to: [Google Ad Manager Macro]
 
