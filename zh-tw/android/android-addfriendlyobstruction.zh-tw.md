@@ -36,7 +36,7 @@ OnScreen(100.00%) - Overlap(100.00%, androidx.appcompat.widget.AppCompatImageVie
 }
 ```
 
-請先根據以上 Log，確認覆蓋住廣告的 view(s) 是否可以進行調整，如果確實無法修改，請確認該 view 在視覺上不會影響廣告展示 (alpha = 0, Hidden)，再參考以下範例，在建立 VpadnRequest 物件時，將該 view 設為 Friendly Obstruction：
+請先根據以上 Log，確認覆蓋住廣告的 view(s) 是否可以進行調整，如果確實無法修改，請確認該 view 在視覺上不會影響廣告展示 (alpha = 0, Hidden)，再參考以下範例，在建立 VpadnRequest 物件時，將該 view 設為 Friendly Obstruction：
 
 
 ```java
@@ -82,7 +82,8 @@ I/VPON: [::Impression::]  response.code : 200
 ---
 
 * 本介面適用於 `Vpon SDK v5.1.7` 及以上版本
-* 本介面適用於 `Vpon AdMob Adapter v2.0.2` 及以上版本
+* 本介面適用於 `Vpon AdMob Adapter v2.0.2` ～ `v2.2.x`，以及 `v2.3.4` 及以上版本
+* `v2.3.4` 之前的 `Vpon AdMob Adapter v2.3.x`（例如 `v2.3.1`、`v2.3.2`）沒有提供 `VpadnAdapter.getVponObstruction()`，無法透過 AdMob 設定 Friendly Obstruction，請更新到 `v2.3.4` 以上
 
 當 adview 因為被其它 view(s) 覆蓋住而造成無法成功送出 Impression 時，您會看到類似以下的 Log 提示您覆蓋住廣告的 view(s)：
 
@@ -93,41 +94,71 @@ OnScreen(100.00%) - Overlap(100.00%, androidx.appcompat.widget.AppCompatImageVie
 }
 ```
 
-請先根據以上 Log，確認覆蓋住廣告的 view(s) 是否可以進行調整，如果確實無法修改，請確認該 view 在視覺上不會影響廣告展示 (alpha = 0, Hidden)，再參考以下範例，將該 view 設為 Friendly Obstruction：
+請先根據以上 Log，確認覆蓋住廣告的 view(s) 是否可以進行調整，如果確實無法修改，請確認該 view 在視覺上不會影響廣告展示 (alpha = 0, Hidden)，再參考以下範例，在請求 AdMob 廣告前將該 view 設為 Friendly Obstruction：
+
+Java：
 
 ```java
-import com.vpon.ads.*;
+import com.vpadn.mediation.VpadnAdapter;
+import com.vpon.ads.VponAdRequest;
+import com.vpon.pojo.VponObstructView;
 
 public class MainActivity extends AppCompatActivity {
-        
-        private RelativeLayout mainLayout;
 
-        @Override
-  	    protected void onCreate(Bundle savedInstanceState) {
-            setContentView(R.layout.activity_main);
-            mainLayout = findViewById(R.id.main_layout);
+    // 該版位的 Vpon License Key（與 AdMob Mediation 中的設定一致）
+    private static final String VPON_LICENSE_KEY = "VponLicenseKey";
+    private AdView adView;
 
-            List<VponObstructView> vponObstructViews = new ArrayList<>();
-            vponObstructViews.add(new VponObstructView(obstructionView, VponAdRequest.FriendlyObstructionPurpose.OTHER, "reason"));
-            VpadnAdapter.getVponObstruction().addViews("VponLicenseKey", vponObstructViews);
-            // !!! Must implement before load ad !!!
-            // obstructionView: insert the obstruction view that will be set as Friendly Obstruction
-            // description: limit at 50 characters and characters contain only `A-z`,`0-9` or a space
-            // VponLicenseKey: insert Vpon License Key of this ad position
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        View obstructionView = findViewById(R.id.obstruction_view);
 
-            ...
-            mAdView = findViewById(R.id.adView);
-            AdRequest adRequest = new AdRequest.Builder().build();
-            mAdView.loadAd(adRequest);
-            // Load AdMob Ad            
-  	}
+        List<VponObstructView> vponObstructViews = new ArrayList<>();
+        vponObstructViews.add(new VponObstructView(
+                obstructionView, VponAdRequest.FriendlyObstructionPurpose.OTHER, "for demo"));
+        VpadnAdapter.getVponObstruction().addViews(VPON_LICENSE_KEY, vponObstructViews);
+        // !!! 請務必在請求 AdMob 廣告前呼叫 !!!
+        // description: 最多 50 個字元，只能包含 `A-z`、`0-9` 或空白
+
+        adView = findViewById(R.id.adView);
+        adView.loadAd(new AdRequest.Builder().build());
+    }
+
+    @Override
+    protected void onDestroy() {
+        VpadnAdapter.getVponObstruction().removeViews(VPON_LICENSE_KEY);
+        if (adView != null) {
+            adView.destroy();
+        }
+        super.onDestroy();
+    }
 }
 ```
 
->**Note:** 
->* 請務必在請求廣告前完成 Friendly Obstruction 的設置
->* 請將 VponLicenseKey 換成該版位所使用的 VponLicenseKey (與 AdMob 中的設定一致)
+Kotlin：
 
+```kotlin
+import com.vpadn.mediation.VpadnAdapter
+import com.vpon.ads.VponAdRequest
+import com.vpon.pojo.VponObstructView
+
+VpadnAdapter.getVponObstruction().addViews(
+    VPON_LICENSE_KEY,
+    listOf(VponObstructView(obstructionView, VponAdRequest.FriendlyObstructionPurpose.OTHER, "for demo"))
+)
+adView.loadAd(AdRequest.Builder().build())
+
+// 頁面結束時
+VpadnAdapter.getVponObstruction().removeViews(VPON_LICENSE_KEY)
+```
+
+>**Note:**
+>* 請務必在請求 AdMob 廣告前呼叫 `addViews()`。之後同一個 Vpon License Key 的每一次 Vpon 廣告請求都會帶入這些 view。
+>* 請將 VponLicenseKey 換成該版位在 AdMob Mediation 設定的 Vpon License Key，不是 AdMob 的廣告單元 ID。
+>* 對同一個 Vpon License Key 再次呼叫 `addViews()`，會取代之前登記的 view，不會累加。
+>* 從 `v2.3.4` 起，adapter 以弱參照（weak reference）保存登記的 view，不會因此留住 Activity；仍建議在頁面結束時呼叫 `removeViews()`。
 
 設置完成後，請確認當廣告露出在頁面上並達到曝光標準後，有印出以下的 Log 代表廣告有成功曝光：
 
@@ -135,19 +166,9 @@ public class MainActivity extends AppCompatActivity {
 I/VPON: [::Impression::]  response.code : 200
 ```
 
-在廣告 Destory 時，建議呼叫以下方法，避免造成 Memory Leak
-
-```java
-VpadnAdapter.getVponObstruction().removeViews(licenseKey);
-```
-
-
-
-
 
 
 ---
 [直接串接 Vpon SDK 的設定方式]: {{ site.baseurl }}/zh-tw/android/addfriendlyobstruction/#vponsdk
 [透過 AdMob Mediation 的設定方式]: {{ site.baseurl }}/zh-tw/android/addfriendlyobstruction/#admob
 [透過 AdMob 串接 Vpon Native Ad]: {{ site.baseurl }}/zh-tw/android/mediation/admob/#customevent
-[透過 MoPub Mediation 的設定方式]: {{ site.baseurl }}/zh-tw/android/addfriendlyobstruction/#mopub

@@ -84,7 +84,8 @@ I/VPON: [::Impression::]  response.code : 200
 ---
 
 * Available in `Vpon SDK v5.1.7` and above
-* Available in `Vpon AdMob Adapter v2.0.2` and above
+* Available in `Vpon AdMob Adapter v2.0.2` ~ `v2.2.x`, and `v2.3.4` and above
+* `Vpon AdMob Adapter v2.3.x` before `v2.3.4` (e.g. `v2.3.1`, `v2.3.2`) do not provide `VpadnAdapter.getVponObstruction()`, so friendly obstructions cannot be registered through AdMob with these versions. Please update to `v2.3.4` or above.
 
 When the ad can't send impression successfully after displayed since that the adview is cover by other view(s), you might see the log as below. This log will tell you the view(s) info which covered the adview.
 
@@ -95,42 +96,71 @@ OnScreen(100.00%) - Overlap(100.00%, androidx.appcompat.widget.AppCompatImageVie
 }
 ```
 
-Please check the log above to see if the cover view(s) can be adjusted. If not, please make sure that the adview won't be covered by the view visually (the attribute of the cover view should be alpha = 0, Hidden) and follow the instruction below to set the view as Friendly Obstruction.
+Please check the log above to see if the cover view(s) can be adjusted. If not, please make sure that the adview won't be covered by the view visually (the attribute of the cover view should be alpha = 0, Hidden) and follow the instruction below to register the view as Friendly Obstruction before loading the AdMob ad.
 
+Java:
 
 ```java
-import com.vpon.ads.*;
+import com.vpadn.mediation.VpadnAdapter;
+import com.vpon.ads.VponAdRequest;
+import com.vpon.pojo.VponObstructView;
 
 public class MainActivity extends AppCompatActivity {
-        
-        private RelativeLayout mainLayout;
 
-        @Override
-  	    protected void onCreate(Bundle savedInstanceState) {
-            setContentView(R.layout.activity_main);
-            mainLayout = findViewById(R.id.main_layout);
+    // Vpon License Key of this ad position (the one you set in AdMob Mediation)
+    private static final String VPON_LICENSE_KEY = "VponLicenseKey";
+    private AdView adView;
 
-            List<VponObstructView> vponObstructViews = new ArrayList<>();
-            vponObstructViews.add(new VponObstructView(obstructionView, VponAdRequest.FriendlyObstructionPurpose.OTHER, "reason"));
-            VpadnAdapter.getVponObstruction().addViews("VponLicenseKey", vponObstructViews);
-            // !!! Must implement before load ad !!!
-            // obstructionView: insert the obstruction view that will be set as Friendly Obstruction
-            // description: limit at 50 characters and characters contain only `A-z`,`0-9` or a space
-            // VponLicenseKey: insert Vpon License Key of this ad position
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        View obstructionView = findViewById(R.id.obstruction_view);
 
-            ...
-            mAdView = findViewById(R.id.adView);
-            AdRequest adRequest = new AdRequest.Builder().build();
-            mAdView.loadAd(adRequest);
-            // Load AdMob Ad            
-  	}
+        List<VponObstructView> vponObstructViews = new ArrayList<>();
+        vponObstructViews.add(new VponObstructView(
+                obstructionView, VponAdRequest.FriendlyObstructionPurpose.OTHER, "for demo"));
+        VpadnAdapter.getVponObstruction().addViews(VPON_LICENSE_KEY, vponObstructViews);
+        // !!! Must be called before loading the AdMob ad !!!
+        // description: limit at 50 characters and characters contain only `A-z`,`0-9` or a space
+
+        adView = findViewById(R.id.adView);
+        adView.loadAd(new AdRequest.Builder().build());
+    }
+
+    @Override
+    protected void onDestroy() {
+        VpadnAdapter.getVponObstruction().removeViews(VPON_LICENSE_KEY);
+        if (adView != null) {
+            adView.destroy();
+        }
+        super.onDestroy();
+    }
 }
 ```
 
->**Note:** 
->* You `MUST` finish the implementation before loadAd()
->* Please replace "VponLicenseKey" with the Vpon License Key you set on AdMob Mediation
+Kotlin:
 
+```kotlin
+import com.vpadn.mediation.VpadnAdapter
+import com.vpon.ads.VponAdRequest
+import com.vpon.pojo.VponObstructView
+
+VpadnAdapter.getVponObstruction().addViews(
+    VPON_LICENSE_KEY,
+    listOf(VponObstructView(obstructionView, VponAdRequest.FriendlyObstructionPurpose.OTHER, "for demo"))
+)
+adView.loadAd(AdRequest.Builder().build())
+
+// When the page is destroyed
+VpadnAdapter.getVponObstruction().removeViews(VPON_LICENSE_KEY)
+```
+
+>**Note:**
+>* You `MUST` call `addViews()` before loading the AdMob ad. The views are added to every Vpon ad request made with the same Vpon License Key.
+>* Replace "VponLicenseKey" with the Vpon License Key you set in AdMob Mediation. It is not the AdMob ad unit ID.
+>* Calling `addViews()` again with the same Vpon License Key replaces the views registered before; it does not append to them.
+>* Since `v2.3.4`, the adapter holds the registered views through weak references, so a registration does not keep your Activity alive. We still recommend calling `removeViews()` when the page is destroyed.
 
 Please help to check if below log printed after you implement addFriendlyObstruction and the ad display on the screen:
 
@@ -138,17 +168,9 @@ Please help to check if below log printed after you implement addFriendlyObstruc
 I/VPON: [::Impression::]  response.code : 200
 ```
 
-To avoid memory leaking, we recommend to call below method when destory ad:
-
-```java
-VpadnAdapter.getVponObstruction().removeViews(licenseKey);
-```
-
-
 
 
 ---
 [Integrate Vpon SDK Directly]: {{ site.baseurl }}/android/addfriendlyobstruction/#vponsdk
 [Integrate Vpon Native Ad via AdMob]: {{ site.baseurl }}/android/mediation/admob/#customevent
 [Integrate Vpon SDK Via AdMob]: {{ site.baseurl }}/android/addfriendlyobstruction/#admob
-[Integrate Vpon SDK Via MoPub]: {{ site.baseurl }}/android/addfriendlyobstruction/#mopub

@@ -46,10 +46,23 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
 
+        VponInterstitialAdLoadCallback adLoadCallback = new VponInterstitialAdLoadCallback() {
+            @Override
+            public void onAdLoaded(VponInterstitialAd ad) {
+                // Ad received, keep it and call ad.show() at a proper moment
+            }
+
+            @Override
+            public void onAdFailedToLoad(@NonNull VponAdRequest.VponErrorCode adError) {
+                // Invoked if received ad fail, check this callback to indicates what type of failure occurred
+            }
+        };
+        // Declare the load callback before sending ad request
+
         VponAdRequest.Builder builder = new VponAdRequest.Builder();
         builder.addTestDevice("your device advertising id");
         // Set your test device's GAID here if you're trying to get Vpon test ad
-        VponInterstitialAd.loadAd(this, interstitialId, builder.build());
+        VponInterstitialAd.load(this, interstitialId, builder.build(), adLoadCallback);
         // Set ad request and load ad
     }
 }
@@ -57,9 +70,9 @@ public class MainActivity extends AppCompatActivity {
 
 >**Note:**
 >
->* 在 Activity 的生命週期中，一個 VponInterstitialAd 物件可以重複請求顯示多個插頁廣告，因此只需建立一個實例物件即可
+>* 每次透過 `VponInterstitialAd.load()` 取得的 `VponInterstitialAd` 物件僅能展示一次（單次使用）。若需再次顯示插頁廣告，請重新呼叫 `VponInterstitialAd.load()` 請求新廣告。
 >* 請特別注意，截止目前步驟，尚沒有任何項目可以加入檢視階層，您必須等到請求成功後才可以嘗試展示廣告
->* 如果您想要指定更多投放條件，請參考[進階設定](../advanced)
+>* 如果您想要指定更多投放條件，請參考[進階設定](../custom-request-params)
 
 
 ## 展示廣告
@@ -77,7 +90,7 @@ public void onAdLoaded(VponInterstitialAd ad) {
 }
 ```
 
->**Note:** 您可以在呼叫 show() 之後，再使用 VponInterstitialAd.loadAd() 請求新廣告
+>**Note:** 您可以在呼叫 show() 之後，再使用 VponInterstitialAd.load() 請求新廣告
 
 
 
@@ -129,7 +142,7 @@ VponInterstitialAdLoadCallback adLoadCallback = new VponInterstitialAdLoadCallba
 * <span style="line-height:2.5em">**我們不建議您在程式開啓時直接拉取插頁廣告並立即顯示**<br></span>
 為了避免拖慢程式開啓時的執行速度，我們建議您可以先請求廣告，但不立即顯示廣告，等待特定事件(e.g. 使用者過關、停留在某個畫面超過特定時間、按下某個 button 或離開 app 之前...)發生再呼叫 show() 顯示廣告。
 * <span style="line-height:2em"> **請避免在發出廣告請求前，就要求顯示廣告** <br> </span>
-* <span style="line-height:2em"> **請務必參考[串接說明]，在 AndroidManifest.xml 中加入 VponAdActivity**</span>
+* <span style="line-height:2em"> **`VponAdActivity` 已宣告於 Vpon SDK 的 AndroidManifest.xml 中，建置時會自動合併（詳見[串接說明]({{site.baseurl}}/zh-tw/android/integration-guide/#vponadactivity)），無需手動加入**</span>
 
 
 ### 確認廣告曝光是否成功發送
@@ -155,4 +168,4 @@ I/VPON: [::Impression::]  response.code : 200
 
 [串接說明]: {{site.baseurl}}/zh-tw/android/integration-guide/
 [Sample Code]: {{site.baseurl}}/zh-tw/android/download
-[進階設定]: {{site.baseurl}}/zh-tw/android/advanced
+[進階設定]: {{site.baseurl}}/zh-tw/android/custom-request-params/

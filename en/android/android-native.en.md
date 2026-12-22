@@ -9,20 +9,20 @@ lang:           "en"
 ---
 # Overview
 ---
-While using the Native Ad API, you will receive a group of ad properties such as a title, an image, and you will have to use them to construct a custom UIView where the ad is shown. The Native Ad, an innovated type of ad, allows you to build a customized experience for the ads you show in your app.
+While using the Native Ad API, you will receive a group of ad properties such as a title, an image, and you will have to use them to construct a custom view where the ad is shown. The Native Ad, an innovated type of ad, allows you to build a customized experience for the ads you show in your app.
 
 <img src="{{site.imgurl}}/Native_Android.png" alt="" class="width-300"/>
 
 # Prerequisites
 ---
-Please make sure you've imported Vpon SDK to your Xcode project. If not, please refer to our [Integration Guide]({{site.baseurl}}/android/integration-guide/) to finish your setting.
+Please make sure you've imported Vpon SDK to your project. If not, please refer to our [Integration Guide]({{site.baseurl}}/android/integration-guide/) to finish your setting.
 
 # Start To Implement Native Ad
 ---
 Please follow the steps below to implement Vpon Native Ad to your application:
 
 1. Import com.vpon.ads.*
-2. Declare a VponNativeAd instance and indicate a License Key
+2. Build a VponAdLoader with your License Key
 3. Set up VponAdRequest object and send ad request
 4. Set up custom Native Ad layout
 5. Set up Native Ad with ad metadata
@@ -31,7 +31,7 @@ Please follow the steps below to implement Vpon Native Ad to your application:
 We strongly recommend that you can finish all the steps in the Activity of the application.
 
 
-## Declare A VponNativeAd Instance and Send Ad Request
+## Build A VponAdLoader and Send Ad Request
 ---
 ```java
 import com.vpon.ads.*;
@@ -46,10 +46,14 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        adContainer = findViewById(R.id.ad_container); 
+        adContainer = findViewById(R.id.ad_container);
 
-        vponNativeAd = new VponNativeAd(this, nativeAdId);
-        VponAdLoader vponAdLoader = new VponAdLoader.Builder().build();
+        VponAdLoader vponAdLoader = new VponAdLoader.Builder(this, nativeAdId)
+                .withAdListener(adListener)
+                // adListener: see "VponAdListener" below
+                .forNativeAd(nativeAdLoadedListener)
+                // nativeAdLoadedListener: see "VponNativeAd.OnNativeAdLoadedListener" below
+                .build();
 
         VponAdRequest.Builder builder = new VponAdRequest.Builder();
         builder.addTestDevice("your device advertising id");
@@ -60,7 +64,7 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 
->**Note:** If you want to know more about target setting, please refer to [Advanced Setting](../advanced).
+>**Note:** If you want to know more about target setting, please refer to [Advanced Setting](../custom-request-params).
 
 
 ## Set Up Custom Native Ad Layout {#clearNativeAd}
@@ -69,7 +73,7 @@ You must create layout for Native Ads before ad request. Please check our [Nativ
 
 Here is an example to create Native Ad layout:
 
-### main_activity.xml
+### activity_main.xml
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -87,14 +91,14 @@ Here is an example to create Native Ad layout:
 </RelativeLayout>
 ```
 
-### native_ad_layout_template.xml
+### layout_native_ad_template.xml
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/ad_container"
+    android:id="@+id/native_ad_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@android:color/white"
@@ -177,35 +181,30 @@ Here is an example to create Native Ad layout:
 
 ## Set Up Native Ad with Ad Metadata
 ---
-Implement VponAdListener and set up Native Ad with Ad metadata after `onNativeAdLoaded`. Please note that you should register the ad view to bind the click event on the ad.
+Implement VponNativeAd.OnNativeAdLoadedListener and set up Native Ad with Ad metadata in `onNativeAdLoaded`. Please note that you should call `registerViewForInteraction` on the `nativeAd` you receive to bind the click event on the ad view.
 
 ```java
 import com.vpon.ads.*;
 
 public class MainActivity extends AppCompatActivity {
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
 
-        LayoutInflater.from(this).inflate(R.layout.layout_native_ad_template, adContainer, true);
-        // Inflate your custom ad layout
+    private final VponNativeAd.OnNativeAdLoadedListener nativeAdLoadedListener =
+            new VponNativeAd.OnNativeAdLoadedListener() {
+        @Override
+        public void onNativeAdLoaded(VponNativeAd nativeAd) {
+            vponNativeAd = nativeAd;
+            // Keep the loaded ad so that you can destroy it later
 
-        vponAdLoader.forNativeAd(new VponNativeAd.OnNativeAdLoadedListener() {
-            @Override
-            public void onNativeAdLoaded(VponNativeAd nativeAd) {
-                setNativeAdDatas(nativeAd, adContainer);
-                // Set ad datas to your custom ad layout
-                //TODO set native ad datas to view, registerViewForInteraction
-                //TODO VpadnNativeAd.Rating is change to VponNativeAd.NativeAdData.Rating
-                //TODO VponMediaView.setNativeAd(vponNativeAd, localNativeAdData)
-            }
-        });
+            adContainer.removeAllViews();
+            LayoutInflater.from(MainActivity.this).inflate(R.layout.layout_native_ad_template, adContainer, true);
+            // Inflate your custom ad layout
 
-        VponAdRequest.Builder builder = new VponAdRequest.Builder();
-        vponAdLoader.loadAd(builder.build());
-        // Set ad request and load ad
-    }
-    
-    private void setNativeAdDatas(VponNativeAd nativeAd, View adContainer) {
+            setNativeAdData(nativeAd, adContainer);
+            // Set ad data to your custom ad layout
+        }
+    };
+
+    private void setNativeAdData(VponNativeAd nativeAd, View adContainer) {
         ImageView nativeAdIcon = adContainer.findViewById(R.id.ad_app_icon);
         TextView nativeAdTitle = adContainer.findViewById(R.id.ad_headline);
         TextView nativeAdBody = adContainer.findViewById(R.id.ad_body);
@@ -214,7 +213,7 @@ public class MainActivity extends AppCompatActivity {
         Button nativeAdCallToAction = adContainer.findViewById(R.id.ad_call_to_action);
 
         VponAdLoader.downloadAndDisplayImage(nativeAd.getIcon(), nativeAdIcon);
-        // Use VponNativeAd.downloadAndDisplayImage to display icon in your custom ad layout
+        // Use VponAdLoader.downloadAndDisplayImage to display icon in your custom ad layout
 
         nativeAdTitle.setText(nativeAd.getTitle());
         if (nativeAd.getBody() != null) {
@@ -222,8 +221,8 @@ public class MainActivity extends AppCompatActivity {
         } else {
             nativeAdBody.setVisibility(View.INVISIBLE);
         }
-        if (nativeAd.getAdLabel() != null) {
-            nativeAdLabel.setText(nativeAd.getAdLabel());
+        if (nativeAd.getAdvertiseLabel() != null) {
+            nativeAdLabel.setText(nativeAd.getAdvertiseLabel());
         } else {
             nativeAdLabel.setVisibility(View.INVISIBLE);
         }
@@ -236,16 +235,17 @@ public class MainActivity extends AppCompatActivity {
             nativeAdCallToAction.setVisibility(View.INVISIBLE);
         }
 
-        vponNativeAd.registerViewForInteraction(adContainer);
+        nativeAd.registerViewForInteraction(adContainer);
         // Register your view for click interaction
+        // Call it after VponMediaView.setNativeAd()
     }
 }
 ```
 
-## Implement AdListener
+## Implement VponAdListener
 ---
 ```java
-vponNativeAd.setAdListener(new VponAdListener() {
+private final VponAdListener adListener = new VponAdListener() {
 
     @Override
     public void onAdLoaded() {
@@ -272,7 +272,7 @@ vponNativeAd.setAdListener(new VponAdListener() {
         // Invoked if user leave the app and the current app was backgrounded
     }
 
-});
+};
 ```
 
 ## Ad Lifecycle Handling
@@ -342,15 +342,12 @@ Please refer to our [Sample Code] for a complete integration sample.
 
 
 ### Integration Guide For Vpon SDK v5.5
-Please refer to [Interstitial Ad Integration Guide](../interstitial-under550) if you want to know more about the integration that compatible with Vpon SDK v5.5 and below version.
+Please refer to [Native Ad Integration Guide](../native-under550) if you want to know more about the integration that compatible with Vpon SDK v5.5 and below version.
 
 ### Mediation
 Mediation is a feature that lets you serve ads to your apps from multiple sources. Please refer to the reference below to get the complete description about the Native Ad Mediation setting.
 
 * [AdMob]
-* [Mopub]
 
 [Sample Code]: ../download/
 [AdMob]: {{ site.baseurl }}/android/mediation/admob/#customevent
-[MoPub]: {{ site.baseurl }}/android/mediation/mopub
-[Smaato]: {{ site.baseurl }}/android/native/mediation/smaato

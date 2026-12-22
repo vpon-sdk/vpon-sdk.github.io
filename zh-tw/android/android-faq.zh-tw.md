@@ -46,37 +46,6 @@ Vpadn-Status -> INVALID_REQUEST
 
 <br>
 
-### 為什麼開發測試時可以看到廣告，App 上架後就看不到了？有時還會看到類似以下的 Log
----
-
-```
-...
-W/System.err: java.lang.ClassNotFoundException: c.Device
-W/System.err:     at java.lang.Class.classForName(Native Method)
-W/System.err:     at java.lang.Class.forName(Class.java:453)
-W/System.err:     at java.lang.Class.forName(Class.java:378)
-W/System.err:     at vpadn.ec.a(SourceFile:102)
-W/System.err:     at vpadn.ec.a(SourceFile:78)
-W/System.err:     at vpadn.ed.a(SourceFile:359)
-W/System.err:     at vpadn.ed.a(SourceFile:317)
-W/System.err:     at b.i.exec(SourceFile:46)
-W/System.err:     at android.os.MessageQueue.nativePollOnce(Native Method)
-W/System.err:     at android.os.MessageQueue.next(MessageQueue.java:325)
-W/System.err:     at android.os.Looper.loop(Looper.java:142)
-W/System.err:     at android.os.HandlerThread.run(HandlerThread.java:65)
-W/System.err: Caused by: java.lang.ClassNotFoundException: Didn't find class "c.Device" on path: ......
-W/System.err:     at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:125)
-W/System.err:     at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
-W/System.err:     at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
-W/System.err:     ... 12 more
-I/System.out: Error adding plugin c.Device.
-...
-```
-
-請確認是否有按照 [Vpon Proguard Configuration] 中的描述，確實在您的 Proguard Config 中加上正確的設定。
-
-<br>
-
 ### 導入 SDK 時，發生錯誤
 ---
 
@@ -105,20 +74,19 @@ E/AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
         ...
 ```
 
-由於 Vpon SDK 在 4.8.0 後開始引入第三方 Library － Retrofit，請務必參考 [3rd-party Library 導入說明]，在導入 Vpon SDK 時，也導入 Retrofit Library。
+Vpon SDK 內部使用 Retrofit，透過 Gradle 與 Vpon Maven Repository 導入 SDK 時會自動帶入，無需手動加入。此錯誤僅會出現在未透過 Gradle/Maven 解析傳遞相依性的手動匯入方式，請參考 [3rd-party Library 導入說明]。
 
 
 #### min SDK version
 
 ```
-Manifest merger failed : uses-sdk:minSdkVersion 15 cannot be smaller than version 17 declared in library [com.vpon:vpadnSDK:4.9.1] 
-vpadnSDK-4.9.1.aar/bc33461699d404214699093ae210c1ba/AndroidManifest.xml as the library might be using APIs not available in 15
-    Suggestion: use a compatible library with a minSdk of at most 15,
-        or increase this project's minSdk version to at least 17,
-        or use tools:overrideLibrary="com.vpon.sdk" to force usage (may lead to runtime failures)
+Manifest merger failed : uses-sdk:minSdkVersion 19 cannot be smaller than version 21 declared in library [com.vpon:vpadnSDK:5.8.0]
+    Suggestion: use a compatible library with a minSdk of at most 19,
+        or increase this project's minSdk version to at least 21,
+        ...
 ```
 
-由於 Vpon SDK 目前支援的 minSdkVersion 為 Android 4.3 (API Level 18) 以上的版本，若您在導入 SDK 時發生這樣的錯誤，請先確認您的 App 的 minSdkVersion 是否符合系統需求。
+由於 Vpon SDK 目前支援的 minSdkVersion 為 Android 5.0 (API Level 21) 以上的版本，若您在導入 SDK 時發生這樣的錯誤，請先確認您的 App 的 minSdkVersion 是否符合系統需求。
 
 
 <!-- #### VpadnActivity
@@ -343,7 +311,7 @@ Vpon 提供沒有廣告回傳時的 Callback Function，請參考 [Web SDK Callb
 [Vpon Proguard Configuration]: {{site.baseurl}}/zh-tw/android/integration-guide/#proguard-configuration
 [3rd-party Library 導入說明]: {{site.baseurl}}/zh-tw/android/integration-guide/#3rd-party-library
 [Android 中介服務說明文件]: {{site.baseurl}}/zh-tw/android/mediation/admob/#customevent
-[Android 測試廣告]: {{site.baseurl}}/zh-tw/android/banner/#測試廣告
+[Android 測試廣告]: {{site.baseurl}}/zh-tw/android/#license-key-for-testing
 [iOS 中介服務說明文件]: {{site.baseurl}}/zh-tw/ios/mediation/admob/#customevent
 [iOS 測試廣告]: {{site.baseurl}}/zh-tw/ios/banner/#測試廣告
 [Web SDK Callback Function]: {{site.baseurl}}/zh-tw/web/original-banner/#callback

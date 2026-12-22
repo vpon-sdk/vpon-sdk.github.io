@@ -16,14 +16,14 @@ Interstitials, on the other hand, immediately present rich HTML5 experiences or 
 
 # Prerequisites
 ---
-Please make sure you've imported Vpon SDK to your Xcode project. If not, please refer to our [Integration Guide]({{site.baseurl}}/andoird/integration-guide/) to finish your setting.
+Please make sure you've imported Vpon SDK to your Android Studio project. If not, please refer to our [Integration Guide]({{site.baseurl}}/android/integration-guide/) to finish your setting.
 
 
 # Start To Implement Interstitial Ad
 ---
-The richer, more heavyweight nature of Vpadn interstitial is reflected by its definition not as a UIView but rather an NSObject requiring more distinct instantiation, load and display steps.
+`VponInterstitialAd` is a standalone ad object rather than a View subclass, requiring explicit instantiation, load, and show steps.
 
-Usage is nevertheless very similar to Vpadn banner:
+Usage is nevertheless very similar to `VponBanner`:
 
 1. Import com.vpon.ads.*
 2. Declare a VponInterstitialAd instance and indicate a License Key
@@ -58,13 +58,14 @@ public class MainActivity extends AppCompatActivity {
         vponInterstitialAd.loadAd(builder.build()); 
         // Set ad request and load ad
     }
+}
 ```
 
 >**Note:**
 >
 >* A VponInterstitialAd object can request and display for couples of Interstitial Ad repeatedly. It would be fine if you only declare one.
 >* Please notice that you can only display Interstitial Ad after the ad received successfully.
->* If you want to know more about target setting, please refer to [Advanced Setting](../advanced).
+>* If you want to know more about target setting, please refer to [Advanced Setting](../custom-request-params).
 
 
 ## Show Interstitial Ad
@@ -78,7 +79,7 @@ public class MainActivity extends AppCompatActivity {
 public void onAdLoaded() {
     if (vponInterstitialAd.isReady()) {
         // Show Interstitial Ad
-        vponIntersitialAd.show();
+        vponInterstitialAd.show();
         }
     }
 }
@@ -89,14 +90,14 @@ public void onAdLoaded() {
 ## Implement AdListener
 ---
 ```java
-vponIntersitialAd.setAdListener(new VponAdListener() {
+vponInterstitialAd.setAdListener(new VponAdListener() {
     
     @Override
     public void onAdLoaded() {
         // Invoked if receive Interstitial Ad successfully
         if (vponInterstitialAd.isReady()) {
             // Show Interstitial Ad
-            vponIntersitialAd.show();
+            vponInterstitialAd.show();
             }
         }
 
@@ -163,7 +164,7 @@ protected void onDestroy() {
 
 * We recommend that it would be better to request ad first and show it when a specific event triggered.
 * Please avoid calling show() before sending ad request.
-* Please follow our [Integration Guide]({{site.baseurl}}/andoird/integration-guide/) to add VponAdActivity in your AndroidManifest.xml.
+* `VponAdActivity` is declared in Vpon SDK's `AndroidManifest.xml` and merged automatically during build (see [Integration Guide]({{site.baseurl}}/android/integration-guide/#vponadactivity)); you do not need to declare it manually.
 
 
 ### Make Sure If The Ad Display Successfully
@@ -184,8 +185,5 @@ I/VPON: [::Impression::]  response.code : 200
 
 ### Sample Code
 Please refer to our [Sample Code] for a complete integration sample.
-
-### Integration Guide For Vpon SDK v4.9
-Please refer to [Interstitial Ad Integration Guide](../interstitial-under5) if you want to know more about the integration that compatible with Vpon SDK v4.9 and below version.
 
 [Sample Code]: ../download/

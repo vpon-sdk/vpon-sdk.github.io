@@ -9,13 +9,13 @@ lang:           "en"
 ---
 # Overview
 ---
-While using the Native Ad API, you will receive a group of ad properties such as a title, an image, and you will have to use them to construct a custom UIView where the ad is shown. The Native Ad, an innovated type of ad, allows you to build a customized experience for the ads you show in your app.
+While using the Native Ad API, you will receive a group of ad properties such as a title, an image, and you will have to use them to construct a custom View where the ad is shown. The Native Ad, an innovated type of ad, allows you to build a customized experience for the ads you show in your app.
 
 <img src="{{site.imgurl}}/Native_Android.png" alt="" class="width-300"/>
 
 # Prerequisites
 ---
-Please make sure you've imported Vpon SDK to your Xcode project. If not, please refer to our [Integration Guide]({{site.baseurl}}/android/integration-guide/) to finish your setting.
+Please make sure you've imported Vpon SDK to your Android Studio project. If not, please refer to our [Integration Guide]({{site.baseurl}}/android/integration-guide/) to finish your setting.
 
 # Start To Implement Native Ad
 ---
@@ -59,7 +59,7 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 
->**Note:** If you want to know more about target setting, please refer to [Advanced Setting](../advanced).
+>**Note:** If you want to know more about target setting, please refer to [Advanced Setting](../custom-request-params).
 
 
 ## Set Up Custom Native Ad Layout {#clearNativeAd}
@@ -68,7 +68,7 @@ You must create layout for Native Ads before ad request. Please check our [Nativ
 
 Here is an example to create Native Ad layout:
 
-### main_activity.xml
+### activity_main.xml
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -86,14 +86,14 @@ Here is an example to create Native Ad layout:
 </RelativeLayout>
 ```
 
-### native_ad_layout_template.xml
+### layout_native_ad_template.xml
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/ad_container"
+    android:id="@+id/native_ad_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@android:color/white"
@@ -194,10 +194,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onNativeAdLoaded(VponNativeAd.NativeAdData nativeAdData) {
                 setNativeAdDatas(nativeAdData, adContainer);
-                // Set ad datas to your custom ad layout
-                //TODO set native ad datas to view, registerViewForInteraction
-                //TODO VpadnNativeAd.Rating is change to VponNativeAd.NativeAdData.Rating
-                //TODO VponMediaView.setNativeAd(vponNativeAd, localNativeAdData)
+                // Set ad data to your custom ad layout
             }
         });
 
@@ -253,7 +250,7 @@ vponNativeAd.setAdListener(new VponAdListener() {
 
     @Override
     public void onAdLoaded() {
-        // Invoked if receive ad successfully
+        // Invoked if receive ad successfully
     }
     
     @Override
@@ -332,8 +329,6 @@ CallToAction | Show completely
 :-----------:|:-----------:|
 BodyText     | Show at least 20 English characters or unshow it.
 :-----------:|:-----------:|
-SocialContext| Show completely <br> *Applicable Version: SDK v4.9.1 and below*
-:-----------:|:-----------:|
 RatingScale  | 5, might be null
 :-----------:|:-----------:|
 Rating Min/Max| 1/5, might be null
@@ -363,16 +358,10 @@ I/VPON: [::Impression::]  response.code : 200
 Please refer to our [Sample Code] for a complete integration sample.
 
 
-### Integration Guide For Vpon SDK v4.9
-Please refer to [Interstitial Ad Integration Guide](../interstitial-under5) if you want to know more about the integration that compatible with Vpon SDK v4.9 and below version.
-
 ### Mediation
 Mediation is a feature that lets you serve ads to your apps from multiple sources. Please refer to the reference below to get the complete description about the Native Ad Mediation setting.
 
 * [AdMob]
-* [Mopub]
 
 [Sample Code]: ../download/
 [AdMob]: {{ site.baseurl }}/android/mediation/admob/#customevent
-[MoPub]: {{ site.baseurl }}/android/mediation/mopub
-[Smaato]: {{ site.baseurl }}/android/native/mediation/smaato

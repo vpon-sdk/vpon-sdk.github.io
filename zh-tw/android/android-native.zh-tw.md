@@ -22,7 +22,7 @@ lang:           "zh-tw"
 在應用程式中建立原生廣告需要執行以下五個步驟：
 
 1. 匯入 com.vpon.ads.*
-2. 宣告 VponNativeAd 物件，並指定 License Key
+2. 建立 VponAdLoader，並指定 License Key
 3. 建立 VponAdRequest，並請求廣告
 4. 建立原生廣告 Layout
 5. 建置原生廣告
@@ -31,7 +31,7 @@ lang:           "zh-tw"
 建議您在應用程式的 Activity 內進行上述步驟。
 
 
-## 宣告 VponNativeAd，並請求廣告
+## 建立 VponAdLoader，並請求廣告
 ---
 ```java
 import com.vpon.ads.*;
@@ -46,10 +46,14 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        adContainer = findViewById(R.id.ad_container); 
+        adContainer = findViewById(R.id.ad_container);
 
-        vponNativeAd = new VponNativeAd(this, nativeAdId);
-        VponAdLoader vponAdLoader = new VponAdLoader.Builder().build();
+        VponAdLoader vponAdLoader = new VponAdLoader.Builder(this, nativeAdId)
+                .withAdListener(adListener)
+                // adListener: see "VponAdListener" below
+                .forNativeAd(nativeAdLoadedListener)
+                // nativeAdLoadedListener: see "VponNativeAd.OnNativeAdLoadedListener" below
+                .build();
 
         VponAdRequest.Builder builder = new VponAdRequest.Builder();
         builder.addTestDevice("your device advertising id");
@@ -59,7 +63,7 @@ public class MainActivity extends AppCompatActivity {
     }
 }
 ```
->**Note:** 如果您想要指定更多投放條件，請參考[進階設定](../advanced)
+>**Note:** 如果您想要指定更多投放條件，請參考[進階設定](../custom-request-params)
 
 ## 建立原生廣告 Layout {#createNativeUI}
 ---
@@ -68,7 +72,7 @@ public class MainActivity extends AppCompatActivity {
 您也可以參考以下 Sample 完成 Layout 的設計：
 
 
-### main_activity.xml
+### activity_main.xml
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -86,14 +90,14 @@ public class MainActivity extends AppCompatActivity {
 </RelativeLayout>
 ```
 
-### native_ad_layout_template.xml
+### layout_native_ad_template.xml
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/ad_container"
+    android:id="@+id/native_ad_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@android:color/white"
@@ -176,36 +180,31 @@ public class MainActivity extends AppCompatActivity {
 
 ## 建置原生廣告
 ---
-完成原生廣告請求後，您可以透過 OnNativeAdLoadedListener 監聽廣告請求的狀態，在 `onNativeAdLoaded` 之後，將回傳的素材建構成自定義的原生廣告樣式，並在完成設定後註冊檢視元件來綁定點擊事件。
+完成原生廣告請求後，您可以透過 OnNativeAdLoadedListener 監聽廣告請求的狀態，在 `onNativeAdLoaded` 中，將回傳的素材建構成自定義的原生廣告樣式，並在完成設定後對回傳的 `nativeAd` 呼叫 `registerViewForInteraction` 註冊檢視元件，來綁定點擊事件。
 
 
 ```java
 import com.vpon.ads.*;
 
 public class MainActivity extends AppCompatActivity {
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
 
-        LayoutInflater.from(this).inflate(R.layout.layout_native_ad_template, adContainer, true);
-        // Inflate your custom ad layout
+    private final VponNativeAd.OnNativeAdLoadedListener nativeAdLoadedListener =
+            new VponNativeAd.OnNativeAdLoadedListener() {
+        @Override
+        public void onNativeAdLoaded(VponNativeAd nativeAd) {
+            vponNativeAd = nativeAd;
+            // Keep the loaded ad so that you can destroy it later
 
-        vponAdLoader.forNativeAd(new VponNativeAd.OnNativeAdLoadedListener() {
-            @Override
-            public void onNativeAdLoaded(VponNativeAd nativeAd) {
-                setNativeAdDatas(nativeAd, adContainer);
-                // Set ad datas to your custom ad layout
-                //TODO set native ad datas to view, registerViewForInteraction
-                //TODO VpadnNativeAd.Rating is change to VponNativeAd.NativeAdData.Rating
-                //TODO VponMediaView.setNativeAd(vponNativeAd, localNativeAdData)
-            }
-        });
+            adContainer.removeAllViews();
+            LayoutInflater.from(MainActivity.this).inflate(R.layout.layout_native_ad_template, adContainer, true);
+            // Inflate your custom ad layout
 
-        VponAdRequest.Builder builder = new VponAdRequest.Builder();
-        vponAdLoader.loadAd(builder.build());
-        // Set ad request and load ad
-    }
-    
-    private void setNativeAdDatas(VponNativeAd nativeAd, View adContainer) {
+            setNativeAdData(nativeAd, adContainer);
+            // Set ad data to your custom ad layout
+        }
+    };
+
+    private void setNativeAdData(VponNativeAd nativeAd, View adContainer) {
         ImageView nativeAdIcon = adContainer.findViewById(R.id.ad_app_icon);
         TextView nativeAdTitle = adContainer.findViewById(R.id.ad_headline);
         TextView nativeAdBody = adContainer.findViewById(R.id.ad_body);
@@ -214,7 +213,7 @@ public class MainActivity extends AppCompatActivity {
         Button nativeAdCallToAction = adContainer.findViewById(R.id.ad_call_to_action);
 
         VponAdLoader.downloadAndDisplayImage(nativeAd.getIcon(), nativeAdIcon);
-        // Use VponNativeAd.downloadAndDisplayImage to display icon in your custom ad layout
+        // Use VponAdLoader.downloadAndDisplayImage to display icon in your custom ad layout
 
         nativeAdTitle.setText(nativeAd.getTitle());
         if (nativeAd.getBody() != null) {
@@ -222,8 +221,8 @@ public class MainActivity extends AppCompatActivity {
         } else {
             nativeAdBody.setVisibility(View.INVISIBLE);
         }
-        if (nativeAd.getAdLabel() != null) {
-            nativeAdLabel.setText(nativeAd.getAdLabel());
+        if (nativeAd.getAdvertiseLabel() != null) {
+            nativeAdLabel.setText(nativeAd.getAdvertiseLabel());
         } else {
             nativeAdLabel.setVisibility(View.INVISIBLE);
         }
@@ -236,16 +235,17 @@ public class MainActivity extends AppCompatActivity {
             nativeAdCallToAction.setVisibility(View.INVISIBLE);
         }
 
-        vponNativeAd.registerViewForInteraction(adContainer);
+        nativeAd.registerViewForInteraction(adContainer);
         // Register your view for click interaction
+        // Call it after VponMediaView.setNativeAd()
     }
 }
 ```
 
-## 實作 AdListener
+## 實作 VponAdListener
 ---
 ```java
-vponNativeAd.setAdListener(new VponAdListener() {
+private final VponAdListener adListener = new VponAdListener() {
 
     @Override
     public void onAdLoaded() {
@@ -272,7 +272,7 @@ vponNativeAd.setAdListener(new VponAdListener() {
         // Invoked if user leave the app and the current app was backgrounded
     }
 
-});
+};
 ```
 
 ## 廣告生命週期
@@ -350,5 +350,3 @@ I/VPON: [::Impression::]  response.code : 200
 [串接說明]: {{site.baseurl}}/zh-tw/android/integration-guide/
 [Sample Code]: {{ site.baseurl }}/zh-tw/android/download/
 [使用 AdMob]: {{ site.baseurl }}/zh-tw/android/mediation/admob/#customevent
-[使用 MoPub]: {{ site.baseurl }}/zh-tw/android/mediation/mopub
-[使用 Smaato]: {{ site.baseurl }}/zh-tw/android/native/mediation/smaato

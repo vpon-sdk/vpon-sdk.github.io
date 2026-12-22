@@ -46,37 +46,6 @@ Since that the optional permissions will help us to optimize ad performance and 
 
 <br>
 
-### I Can't See Vpon Ads After I Published My App, And Here Is Log I Got:
----
-
-```
-...
-W/System.err: java.lang.ClassNotFoundException: c.Device
-W/System.err:     at java.lang.Class.classForName(Native Method)
-W/System.err:     at java.lang.Class.forName(Class.java:453)
-W/System.err:     at java.lang.Class.forName(Class.java:378)
-W/System.err:     at vpadn.ec.a(SourceFile:102)
-W/System.err:     at vpadn.ec.a(SourceFile:78)
-W/System.err:     at vpadn.ed.a(SourceFile:359)
-W/System.err:     at vpadn.ed.a(SourceFile:317)
-W/System.err:     at b.i.exec(SourceFile:46)
-W/System.err:     at android.os.MessageQueue.nativePollOnce(Native Method)
-W/System.err:     at android.os.MessageQueue.next(MessageQueue.java:325)
-W/System.err:     at android.os.Looper.loop(Looper.java:142)
-W/System.err:     at android.os.HandlerThread.run(HandlerThread.java:65)
-W/System.err: Caused by: java.lang.ClassNotFoundException: Didn't find class "c.Device" on path: ......
-W/System.err:     at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:125)
-W/System.err:     at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
-W/System.err:     at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
-W/System.err:     ... 12 more
-I/System.out: Error adding plugin c.Device.
-...
-```
-
-Please help to check if you have finished your Progurad setting on our demand in [Vpon Proguard Configuration].
-
-<br>
-
 ### Errors Occurred While Importing Vpon SDK
 ---
 
@@ -105,20 +74,19 @@ E/AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
         ...
 ```
 
-Vpon SDK start to import 3rd-party Library - Retrofit from 4.8.0, please follow [Import 3rd-party Library] to import Retrofit Library.
+Vpon SDK uses Retrofit internally. When integrating via Gradle and Vpon's Maven repository, Retrofit is automatically resolved as a transitive dependency. This error occurs only if the SDK was imported manually without its transitive dependencies—please refer to [Import 3rd-party Library].
 
 
 #### minSdkVersion
 
 ```
-Manifest merger failed : uses-sdk:minSdkVersion 15 cannot be smaller than version 17 declared in library [com.vpon:vpadnSDK:4.9.1] 
-vpadnSDK-4.9.1.aar/bc33461699d404214699093ae210c1ba/AndroidManifest.xml as the library might be using APIs not available in 15
-    Suggestion: use a compatible library with a minSdk of at most 15,
-        or increase this project's minSdk version to at least 17,
-        or use tools:overrideLibrary="com.vpon.sdk" to force usage (may lead to runtime failures)
+Manifest merger failed : uses-sdk:minSdkVersion 19 cannot be smaller than version 21 declared in library [com.vpon:vpadnSDK:5.8.0]
+    Suggestion: use a compatible library with a minSdk of at most 19,
+        or increase this project's minSdk version to at least 21,
+        ...
 ```
 
-Vpon SDK now supoort minSdkVersion Android 4.3 (API Level 18). Please make sure you have adjusted the minSdkVersion to API Level 18.
+Vpon SDK supports minSdkVersion Android 5.0 (API Level 21) and above. Please make sure you have adjusted the minSdkVersion of your app to API Level 21 or above.
 
 
 <!-- #### VpadnActivity
@@ -332,7 +300,7 @@ Please refer to [Web SDK Callback Function] to implement the Passback Ad.
 [Vpon Proguard Configuration]: {{site.baseurl}}/android/integration-guide/#proguard-configuration
 [Import 3rd-party Library]: {{site.baseurl}}/android/integration-guide/#3rd-party-library
 [Android Mediation Instruction]: {{site.baseurl}}/android/mediation/admob/#customevent
-[Android Test Ads]: {{site.baseurl}}/android/banner#request-for-test-ad
+[Android Test Ads]: {{site.baseurl}}/android/#license-key-for-testing
 [iOS Mediation Instruction]: {{site.baseurl}}/ios/mediation/admob/#customevent
 [iOS Test Ads]: {{site.baseurl}}/ios/banner/#request-for-test-ad
 [Web SDK Callback Function]: {{site.baseurl}}/web/original-banner/#callback
