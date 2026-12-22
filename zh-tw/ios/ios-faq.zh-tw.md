@@ -46,37 +46,6 @@ Vpadn-Status -> INVALID_REQUEST
 
 <br>
 
-### 為什麼開發測試時可以看到廣告，App 上架後就看不到了？有時還會看到類似以下的 Log
----
-
-```
-...
-W/System.err: java.lang.ClassNotFoundException: c.Device
-W/System.err:     at java.lang.Class.classForName(Native Method)
-W/System.err:     at java.lang.Class.forName(Class.java:453)
-W/System.err:     at java.lang.Class.forName(Class.java:378)
-W/System.err:     at vpadn.ec.a(SourceFile:102)
-W/System.err:     at vpadn.ec.a(SourceFile:78)
-W/System.err:     at vpadn.ed.a(SourceFile:359)
-W/System.err:     at vpadn.ed.a(SourceFile:317)
-W/System.err:     at b.i.exec(SourceFile:46)
-W/System.err:     at android.os.MessageQueue.nativePollOnce(Native Method)
-W/System.err:     at android.os.MessageQueue.next(MessageQueue.java:325)
-W/System.err:     at android.os.Looper.loop(Looper.java:142)
-W/System.err:     at android.os.HandlerThread.run(HandlerThread.java:65)
-W/System.err: Caused by: java.lang.ClassNotFoundException: Didn't find class "c.Device" on path: ......
-W/System.err:     at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:125)
-W/System.err:     at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
-W/System.err:     at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
-W/System.err:     ... 12 more
-I/System.out: Error adding plugin c.Device.
-...
-```
-
-請確認是否有按照 [Vpon Proguard Configuration] 中的描述，確實在您的 Proguard Config 中加上正確的設定。
-
-<br>
-
 ### 導入 SDK 時，發生錯誤
 ---
 
@@ -105,20 +74,19 @@ E/AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
         ...
 ```
 
-由於 Vpon SDK 在 4.8.0 後開始引入第三方 Library － Retrofit，請務必參考 [3rd-party Library 導入說明]，在導入 Vpon SDK 時，也導入 Retrofit Library。
+Vpon SDK 內部使用 Retrofit，透過 Gradle 與 Vpon Maven Repository 導入 SDK 時會自動帶入，無需手動加入。此錯誤僅會出現在未透過 Gradle/Maven 解析傳遞相依性的手動匯入方式，請參考 [3rd-party Library 導入說明]。
 
 
 #### min SDK version
 
 ```
-Manifest merger failed : uses-sdk:minSdkVersion 15 cannot be smaller than version 17 declared in library [com.vpon:vpadnSDK:4.9.1] 
-vpadnSDK-4.9.1.aar/bc33461699d404214699093ae210c1ba/AndroidManifest.xml as the library might be using APIs not available in 15
-    Suggestion: use a compatible library with a minSdk of at most 15,
-        or increase this project's minSdk version to at least 17,
-        or use tools:overrideLibrary="com.vpon.sdk" to force usage (may lead to runtime failures)
+Manifest merger failed : uses-sdk:minSdkVersion 19 cannot be smaller than version 21 declared in library [com.vpon:vpadnSDK:5.8.0]
+    Suggestion: use a compatible library with a minSdk of at most 19,
+        or increase this project's minSdk version to at least 21,
+        ...
 ```
 
-由於 Vpon SDK 目前支援的 minSdkVersion 為 Android 4.3 (API Level 18) 以上的版本，若您在導入 SDK 時發生這樣的錯誤，請先確認您的 App 的 minSdkVersion 是否符合系統需求。
+由於 Vpon SDK 目前支援的 minSdkVersion 為 Android 5.0 (API Level 21) 以上的版本，若您在導入 SDK 時發生這樣的錯誤，請先確認您的 App 的 minSdkVersion 是否符合系統需求。
 
 
 <!-- #### VpadnActivity
@@ -154,11 +122,16 @@ Vpon 提供測試廣告，請參考 [Android 測試廣告]呼叫測試廣告，�
 Vpon 目前以自訂事件的方式支援 AdMob (Google Ad Manager) Native Ad Mediation，請參考我們的 [iOS 中介服務說明文件]，完成在 AdMob 後台的設定。
 
 
-要透過 Google Mobile Ad SDK 進行 Native Ad 的串接，請務必確認您使用的是以下版本的 SDK，並搭配 Custom Event 的設定，以免影響您的收益。
+要透過 Google Mobile Ads SDK 進行 Native Ad 的串接，請務必確認您使用的是以下版本的 SDK 與 Adapter（透過 Swift Package Manager 安裝），並搭配 Custom Event 的設定，以免影響您的收益：
 
-* Google Mobile Ad SDK 4.47.0 以上
-* Vpon iOS SDK 4.9.1 以上
-* Vpon AdMob Adapter 1.1.3 以上
+* **iOS 16.0 以上（建議）**：
+  * Google Mobile Ads SDK `12.x – 13.x`
+  * Vpon iOS SDK `5.8.2` 以上（`5.8.x`）
+  * Vpon AdMob Adapter `3.0.0` 以上
+* **iOS 12.0 – 15.x**：
+  * Google Mobile Ads SDK `12.x`
+  * Vpon iOS SDK `5.8.0`
+  * Vpon AdMob Adapter `2.2.1`
 
 
 <br>
@@ -200,82 +173,43 @@ Vpon 提供測試廣告，請參考 [iOS 測試廣告]呼叫測試廣告，以�
 <br>
 
 
-### 使用 SDK v5.3.0 以上的版本，出現錯誤訊息
----
-
-如果您在使用 SDK v5.3.0 及以上版本時發生以下錯誤：
-
-![FAQ_01.png]
-
-請嘗試在 Project 的 Framework, Libraries, and Embedded Content 中，將 VpadnSDKAdKit.framework 由 Do Not Embed 改為 Embed & Sign。
-
-![FAQ_02.png]
-
 ### 無法順利連接 IBOutlet 到 VponNativeAdView 的對應屬性
 ---
 
-請在 Objective-C 專案請新創一個.h 檔案 / Swift 專案請新創一個.swift 檔，並把以下 VponNativeAdView header 內容貼上：
+透過 Swift Package Manager 導入 `VpadnSDKAdKit` 時，Interface Builder 可能無法自動在 Connections Inspector 中列出 `VponNativeAdView` 的屬性。
 
-Objective-C (VponNativeAdViewCopy.h)
+請在 Xcode 專案中新增一個標頭檔 `VponNativeAdViewCopy.h`（**Objective-C 與 Swift 專案皆適用**），貼上以下內容，並注意**加入專案即可，不要勾選任何 Target**（Target Membership 全不勾）：
 
 ```objc
-#indef VponNativeAdViewCopy_h
+#ifndef VponNativeAdViewCopy_h
 #define VponNativeAdViewCopy_h
-#endif /* VponNativeAdViewCopy_h */
-SWIFT_CLASS("_TtC13VpadnSDKAdKit16VponNativeAdView" )
 
+#import <UIKit/UIKit.h>
+
+@class VponMediaView;
+@class VponNativeAd;
+
+SWIFT_CLASS("_TtC13VpadnSDKAdKit16VponNativeAdView")
 @interface VponNativeAdView : UIView
-@property (nonatomic, weak) IBOutlet UView * _Nullable iconView;
+@property (nonatomic, weak) IBOutlet UIView * _Nullable iconView;
 @property (nonatomic, weak) IBOutlet UIView * _Nullable coverImageView;
 @property (nonatomic, weak) IBOutlet UIView * _Nullable ratingValueView;
 @property (nonatomic, weak) IBOutlet UIView * _Nullable ratingScaleView;
-@property (nonatomic, weak) IBOutlet UView * _Nullable headlineView;
-@property (nonatomic, weak) IBOutlet UView * _Nullable bodyView;
+@property (nonatomic, weak) IBOutlet UIView * _Nullable headlineView;
+@property (nonatomic, weak) IBOutlet UIView * _Nullable bodyView;
 @property (nonatomic, weak) IBOutlet UIView * _Nullable callToActionView;
-@property (nonatomic, weak) IBOutlet UView * _Nullable socialContextView;
+@property (nonatomic, weak) IBOutlet UIView * _Nullable socialContextView;
 @property (nonatomic, weak) IBOutlet VponMediaView * _Nullable mediaView;
+@property (nonatomic, weak) IBOutlet UIView * _Nullable advertise;
 @property (nonatomic, strong) VponNativeAd * _Nullable nativeAd;
-- (nonnull instancetype)initWithFrame:(CGRect) frame OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnul1)coder OBJC_DESIGNATED_INITIALIZER;|
+- (nonnull instancetype)initWithFrame:(CGRect)frame OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
 @end
+
+#endif /* VponNativeAdViewCopy_h */
 ```
 
-Swift (VponNativeAdViewCopy.swift)
-
-```swift
-import UIKit
-import VpadnSDKAdKit
-@MainActor @objc @objcMembers open class VponNativeAdView: UIView {
-@MainActor @objc @IBOutlet weak public var iconView: UIView?
-@MainActor @objc @IBOutlet weak public var coverImageView: UIView?
-@MainActor @objc @IBOutlet weak public var ratingValueView: UIView?
-@MainActor @objc @IBOutlet weak public var ratingScaleView: UIView?
-@MainActor @objc @IBOutlet weak public var headlineView: UIView?
-@MainActor @objc @IBOutlet weak public var bodyView: UIView?
-@MainActor @objc @IBOutlet weak public var callToActionView: UIView?
-@MainActor @objc @IBOutlet weak public var socialContextView: UIView?
-@MainActor @objc @IBOutlet weak public var mediaView: VpadnSDKAdKit.VponMediaView?
-@MainActor @objc public var nativeAd: VpadnSDKAdKit. VponNativeAd?
-}
-```
-
-此時回到 xib 檔案，應該就能在右側欄 Outlets 面板看見 IBOutlet 並且連接。連結成功後即可視需求移除上述的 header
-
-
-### 更新 AdMob Adapter v2.1.0 後產生的錯誤
----
-
-若在更新 AdMob Adapter v2.1.0 以出現以下錯誤
-
-```
-ld: warning: Could not find or use auto-linked library 'swiftCompatibility56': library 'swiftCompatibility56' not found ld: warning: Could not find or use auto-linked library 'swiftCompatibilityConcurrency': library 'swiftCompatibilityConcurrency' not found ld: warning: Could not find or use auto-linked library 'swiftCompatibilityPacks': library 'swiftCompatibilityPacks' not found ld: warning: Could not find or use auto-linked framework 'CoreAudioTypes': framework 'CoreAudioTypes' not found ld: Undefined symbols: __swift_FORCE_LOAD_$_swiftCompatibility56, referenced from: __swift_FORCE_LOAD_$_swiftCompatibility56_$_AdMobMediationAdapterVpadn in AdMobMediationAdapterVpadn[arm64][3](GADVpadnNativeAdCustomEvent.o) __swift_FORCE_LOAD_$_swiftCompatibilityConcurrency, referenced from: __swift_FORCE_LOAD_$_swiftCompatibilityConcurrency_$_AdMobMediationAdapterVpadn in AdMobMediationAdapterVpadn[arm64][3](GADVpadnNativeAdCustomEvent.o) clang: error: linker command failed with exit code 1 (use -v to see invocation)
-```
-
-請在專案中：
-
-1. New File -> Swift File 創建一個 .swift 檔案，檔名任意、不需新增內容
-2. Xcode 會自動彈窗詢問是否新增 Objective-C Bridging Header -> 點擊 Create Bridging Header（預設的選項)
-3. 重新 build 即可
+此時回到 `.xib` 檔案，即可在右側 Connections Inspector 面板看見全部 10 個 `IBOutlet` 並進行連接。
 
 # Web
 ---
@@ -324,10 +258,8 @@ Vpon 提供沒有廣告回傳時的 Callback Function，請參考 [Web SDK Callb
 [Vpon Proguard Configuration]: {{site.baseurl}}/zh-tw/android/integration-guide/#proguard-configuration
 [3rd-party Library 導入說明]: {{site.baseurl}}/zh-tw/android/integration-guide/#3rd-party-library
 [Android 中介服務說明文件]: {{site.baseurl}}/zh-tw/android/mediation/admob/#customevent
-[Android 測試廣告]: {{site.baseurl}}/zh-tw/android/banner/#測試廣告
+[Android 測試廣告]: {{site.baseurl}}/zh-tw/android/#license-key-for-testing
 [iOS 中介服務說明文件]: {{site.baseurl}}/zh-tw/ios/mediation/admob/#customevent
 [iOS 測試廣告]: {{site.baseurl}}/zh-tw/ios/banner/#測試廣告
 [Web SDK Callback Function]: {{site.baseurl}}/zh-tw/web/original-banner/#callback
 [Vpon FAE]: mailto:fae@vpon.com
-[FAQ_01.png]: {{site.imgurl}}/FAQ_01.png
-[FAQ_02.png]: {{site.imgurl}}/FAQ_02.png

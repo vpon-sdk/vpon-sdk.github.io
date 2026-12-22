@@ -31,12 +31,12 @@ lang: "zh-tw"
 }
 ```
 
-### Switft
+### Swift
 
 ```swift
- func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions:      
-    [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
-    
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions:
+    [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+
 	// Vpon SDK initialization
 	let config = VponAdConfiguration.shared
 	config.logLevel = .default
@@ -53,8 +53,19 @@ lang: "zh-tw"
 
 我們建議您在重新指定 Audio Session Category 及結束影音播放時，呼叫以下 Function，讓 SDK 知道您是否正在控制 Audio Session。
 
+### Objective-C
 
 ```objc
+// Call this function to let SDK know that you will set and activate a new Audio Session Category
+[VponAdAudioManager.shared noticeApplicationAudioWillStart];
+
+// Call this function to let SDK know that your media is finish, SDK will set and activate the Audio Session Category to AVAudioSessionCategoryPlayBack / OptionsWithMixWithOthers
+[VponAdAudioManager.shared noticeApplicationAudioDidEnded];
+```
+
+### Swift
+
+```swift
 // Call this function to let SDK know that you will set and activate a new Audio Session Category
 VponAdAudioManager.shared.noticeApplicationAudioWillStart()
 
@@ -65,6 +76,28 @@ VponAdAudioManager.shared.noticeApplicationAudioDidEnded()
 >**Note:** noticeApplicationAudioWillStart 及 noticeApplicationAudioDidEnded 不適用於透過 Mediation 串接 Vpon SDK 者。
 
 
+# 位置資料 {#location}
+---
+Vpon SDK 不會自行要求定位權限，只有在您的 App 已取得使用者的定位授權時才會使用裝置位置。若不希望 Vpon SDK 存取位置資料，請在初始化 SDK 時關閉 Location Manager：
+
+### Objective-C
+
+```objc
+VponAdConfiguration *config = VponAdConfiguration.shared;
+config.logLevel = VponLogLevelDefault;
+config.locationManager.isEnable = NO;
+[config initializeSdk];
+```
+
+### Swift
+
+```swift
+let config = VponAdConfiguration.shared
+config.logLevel = .default
+config.locationManager.isEnable = false
+config.initializeSdk()
+```
+
 # 自定義廣告請求參數 {#custeq}
 ---
 您可以在建立廣告請求時，選擇性地加入以下自定義的參數，讓 Vpon 可以用更精準的方式投放廣告
@@ -72,6 +105,9 @@ VponAdAudioManager.shared.noticeApplicationAudioDidEnded()
 ### Objective-C
 
 ```objc
+@import VpadnSDKAdKit;
+@import AdSupport;
+
 VponAdRequest *request = [[VponAdRequest alloc] init];
 
 // Set user's gender if available
@@ -86,43 +122,31 @@ VponAdRequestConfiguration *config = VponAdRequestConfiguration.shared;
 
 // Set your test device's IDFA here if you're trying to get Vpon test ad
 [config setTestDeviceIdentifiers:@[[ASIdentifierManager sharedManager].advertisingIdentifier.UUIDString]];
-// To set up if the ads will be displayed only to the specific ages of audience
-[config setTagForUnderAgeOfConsent:VponTagForUnderAgeOfConsentNotForUnderAgeOfConsent];
-// To set up if the ads will be displayed to childern specific
-[config setTagForChildDirectedTreatment:VponTagForChildDirectedTreatmentNotForChildDirectedTreatment];
-// To set up the maximum content rating filter
-[config setMaxAdContentRating:VponMaxAdContentRatingGeneral];
 ```
 
 ### Swift
 
 ```swift
+import VpadnSDKAdKit
+import AdSupport
+
 let request = VponAdRequest()
 
 // Set user's gender if available
 request.setUserInfoGender(.male)
 // Set user's birthday if available
-request.setUserInfoBirthday(year: 2000, month: 08, day: 17)
- 
+request.setUserInfoBirthday(year: 2000, month: 8, day: 17)
+
 request.addKeyword("keywordA")
 request.addKeyword("keyword1:value1")
 
 // Set your test device's IDFA here if you're trying to get Vpon test ad
-VponAdRequestConfiguration.shared.testDeviceIdentifiers = ([ASIdentifierManager.shared().advertisingIdentifier.uuidString])
-// To set up if the ads will be displayed to childern specific
-VponAdRequestConfiguration.shared.tagForChildDirectedTreatment = .notForChildDirectedTreatment // 是否專為兒童投放
-// To set up if the ads will be displayed only to the specific ages of audience
-VponAdRequestConfiguration.shared.tagForUnderAgeOfConsent = .notForUnderAgeOfConsent // 是否專為特定年齡投放
-// To set up the maximum content rating filter
-VponAdRequestConfiguration.shared.maxAdContentRating = .general
+VponAdRequestConfiguration.shared.testDeviceIdentifiers = [ASIdentifierManager.shared().advertisingIdentifier.uuidString]
 ```
 
 # 回傳內容資訊
 ---
 您可以透過 `setContentUrl` 及 `setContentData` 將頁面內容資訊透過 SDK 發給 Vpon
-
->**Note:** 此功能適用於 `Vpon SDK v5.1.1` 及以上版本
-
 
 ### Objective-C
 
@@ -152,11 +176,11 @@ request.setContentData(["key1": 1, "key2": true, "key3": "name", "key4": 123.31]
 
 若您是使用 AdMob / Google Ad Manager 來進行 Mediation，請確認您所使用的 SDK 及 Adapter 版本：
 
-* `Vpon SDK v5.6.0` 及以上版本
-* `Vpon AdMob Adapter v2.1.0` 及以上版本
+* `Vpon SDK v5.8.0` 及以上版本
+* `Vpon AdMob Adapter v2.2.1` 及以上版本（Swift Package Manager）
 
 
-若您串接的是橫幅廣告或是插頁廣告，請參考以下範例：
+橫幅廣告、插頁廣告與原生廣告都使用同一個 `Extras`（Objective-C 為 `GADExtras`）傳入資料，請參考以下範例：
 
 ### Objective-C
 
@@ -174,91 +198,18 @@ GADExtras *extra = [[GADExtras alloc] init];
 ### Swift
 
 ```swift
-let extra = GADExtras()
-extra.additionalParameters = ["contentURL":"https://www.vpon.com", "contentData": ["key1": "Admob", "key2": 1.2, "key3": true]]
+import GoogleMobileAds
+
+let request = Request()
+let extra = Extras()
+extra.additionalParameters = ["contentURL": "https://www.vpon.com", "contentData": ["key1": "Admob", "key2": 1.2, "key3": true]]
 request.register(extra)
 // Set content page url and data with an array of key-value
 ```
 
-若您串接的是原生廣告，請留意您在設定自訂事件時所設置的 Label，並參考以下範例傳入對應資料：
-
-<img src="{{site.imgurl}}/AdMob_ContentLabel01.PNG" alt=""/>
-<!-- <img src="{{site.imgurl}}/AdMob_ContentLabel02.PNG" alt=""/> -->
-
-
-### Objective-C
-
-```objc
-GADRequest *request = [GADRequest request];
-GADCustomEventExtras *extra = [[GADCustomEventExtras alloc] init];
-[extra setExtras:@{
-        @"contentURL": @"https://www.google.com.tw/",
-        @"contentData": @{@"key1": @(1), @"key2": @(YES), @"key3": @"name", @"key4": @(123.31)}
-        } forLabel:@"vpon"];
-[request registerAdNetworkExtras:extra];
-// Set content page url and data with an array of key-value
-// forLabel string must be the same as the one you set for AdMob / GAM custom event
-```
-
-### Swift
-
-```swift
-let extra = GADCustomEventExtras()
-extra.setExtras(["contentURL":"https://www.vpon.com", "contentData": ["key1": "Admob", "key2": 1.2, "key3": true]], forLabel: "vpon")
-request.register(extra)
-// Set content page url and data with an array of key-value
-// forLabel string must be the same as the one you set for AdMob / GAM custom event
-```
-
-<!-- 
-# Location Manager
----
-
-```objc
-VpadnAdConfiguration *config = [VpadnAdConfiguration sharedInstance];
-config.logLevel = VpadnLogLevelDefault;
-config.locationManager.isEnable = NO;
-[config initializeSdk];
-```
-
-```swift
-let config = VpadnAdConfiguration.sharedInstance()
-config.logLevel = .default
-config.locationManger.isEnable = false
-config.initializeSdk()
-``` -->
 
 
 
-<!-- >**Note:** 關於自定義參數值的參考值，請參考以下說明 -->
-
-<!-- 需要以下參數的 defination -->
-<!-- 
-## MaxAdContentRating
-
-|Constant|Description|
-|:-------|:---------|
-|MAX_AD_CONTENT_RATING_G||
-|MAX_AD_CONTENT_RATING_PG||
-|MAX_AD_CONTENT_RATING_T||
-|MAX_AD_CONTENT_RATING_MA||
-|MAX_AD_CONTENT_RATING_UNSPECIFIED|Default value|
-
-## TagForUnderAgeOfConsent
-
-|Constant|Description|
-|:-------|:---------|
-|TAG_FOR_UNDER_AGE_OF_CONSENT_TRUE||
-|TAG_FOR_UNDER_AGE_OF_CONSENT_FALSE|
-|TAG_FOR_UNDER_AGE_OF_CONSENT_UNSPECIFIED|Default value|
-
-## TagForChildDirectedTreatment
-
-|Constant|Description|
-|:-------|:---------|
-|TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE||
-|TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE||
-|TAG_FOR_CHILD_DIRECTED_TREATMENT_UNSPECIFIED|Default value| -->
 
 
 

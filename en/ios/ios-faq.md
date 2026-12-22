@@ -46,37 +46,6 @@ Since that the optional permissions will help us to optimize ad performance and 
 
 <br>
 
-### I Can't See Vpon Ads After I Published My App, And Here Is Log I Got:
----
-
-```
-...
-W/System.err: java.lang.ClassNotFoundException: c.Device
-W/System.err:     at java.lang.Class.classForName(Native Method)
-W/System.err:     at java.lang.Class.forName(Class.java:453)
-W/System.err:     at java.lang.Class.forName(Class.java:378)
-W/System.err:     at vpadn.ec.a(SourceFile:102)
-W/System.err:     at vpadn.ec.a(SourceFile:78)
-W/System.err:     at vpadn.ed.a(SourceFile:359)
-W/System.err:     at vpadn.ed.a(SourceFile:317)
-W/System.err:     at b.i.exec(SourceFile:46)
-W/System.err:     at android.os.MessageQueue.nativePollOnce(Native Method)
-W/System.err:     at android.os.MessageQueue.next(MessageQueue.java:325)
-W/System.err:     at android.os.Looper.loop(Looper.java:142)
-W/System.err:     at android.os.HandlerThread.run(HandlerThread.java:65)
-W/System.err: Caused by: java.lang.ClassNotFoundException: Didn't find class "c.Device" on path: ......
-W/System.err:     at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:125)
-W/System.err:     at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
-W/System.err:     at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
-W/System.err:     ... 12 more
-I/System.out: Error adding plugin c.Device.
-...
-```
-
-Please help to check if you have finished your Progurad setting on our demand in [Vpon Proguard Configuration].
-
-<br>
-
 ### Errors Occurred While Importing Vpon SDK
 ---
 
@@ -105,20 +74,19 @@ E/AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
         ...
 ```
 
-Vpon SDK start to import 3rd-party Library - Retrofit from 4.8.0, please follow [Import 3rd-party Library] to import Retrofit Library.
+Vpon SDK uses Retrofit internally. When integrating via Gradle and Vpon's Maven repository, Retrofit is automatically resolved as a transitive dependency. This error occurs only if the SDK was imported manually without its transitive dependencies—please refer to [Import 3rd-party Library].
 
 
 #### minSdkVersion
 
 ```
-Manifest merger failed : uses-sdk:minSdkVersion 15 cannot be smaller than version 17 declared in library [com.vpon:vpadnSDK:4.9.1] 
-vpadnSDK-4.9.1.aar/bc33461699d404214699093ae210c1ba/AndroidManifest.xml as the library might be using APIs not available in 15
-    Suggestion: use a compatible library with a minSdk of at most 15,
-        or increase this project's minSdk version to at least 17,
-        or use tools:overrideLibrary="com.vpon.sdk" to force usage (may lead to runtime failures)
+Manifest merger failed : uses-sdk:minSdkVersion 19 cannot be smaller than version 21 declared in library [com.vpon:vpadnSDK:5.8.0]
+    Suggestion: use a compatible library with a minSdk of at most 19,
+        or increase this project's minSdk version to at least 21,
+        ...
 ```
 
-Vpon SDK now supoort minSdkVersion Android 4.3 (API Level 18). Please make sure you have adjusted the minSdkVersion to API Level 18.
+Vpon SDK supports minSdkVersion Android 5.0 (API Level 21) and above. Please make sure you have adjusted the minSdkVersion of your app to API Level 21 or above.
 
 
 <!-- #### VpadnActivity
@@ -157,11 +125,16 @@ Please try to request Vpon Test Ads for your testing. To display Vpon Test Ads, 
 
 Vpon support to display Native Ad via AdMob (Google Ad Manager) Custom Event. Please refer to [iOS Mediation Instruction] to finish your setting on AdMob.
 
-Please make sure the SDK you're using meet below requirements:
+Please make sure the SDK and adapter versions you're using meet the requirements below (via Swift Package Manager):
 
-* Google Mobile Ad SDK 4.47.0 or above
-* Vpon iOS SDK 4.9.1 or above
-* Vpon AdMob Adapter 1.1.3 or above
+* **iOS 16.0+ (Recommended)**:
+  * Google Mobile Ads SDK `12.x – 13.x`
+  * Vpon iOS SDK `5.8.2` or above (`5.8.x`)
+  * Vpon AdMob Adapter `3.0.0` or above
+* **iOS 12.0 – 15.x**:
+  * Google Mobile Ads SDK `12.x`
+  * Vpon iOS SDK `5.8.0`
+  * Vpon AdMob Adapter `2.2.1`
 
 
 <br>
@@ -204,82 +177,43 @@ Please try to request Vpon Test Ads for your testing. To display Vpon Test Ads, 
 
 <br>
 
-### Error Occur When Using SDK v5.3.0 Or Above
----
-
-If you see an error as below
-
-![FAQ_01.png]
-
-Please try to modify the Embed setting of VpadnSDKAdKit.framework from Do Not Embed to Embed & Sign in the Project Setting.
-
-![FAQ_02.png]
-
-
 ### Unable to connect IBOutlet to VponNativeAdView
 ---
 
-Please add a new .h file in Objective-C project / a new .swift file in Swift project. And add below content in it:
+When integrating `VpadnSDKAdKit` via Swift Package Manager, Interface Builder may not automatically list `VponNativeAdView` outlets in the Connections Inspector.
 
-Objective-C (VponNativeAdViewCopy.h)
+Add a new header file `VponNativeAdViewCopy.h` to your Xcode project (**for both Objective-C and Swift projects**) with the following content, and **do NOT check any target** in Target Membership when adding the file:
 
 ```objc
-#indef VponNativeAdViewCopy_h
+#ifndef VponNativeAdViewCopy_h
 #define VponNativeAdViewCopy_h
-#endif /* VponNativeAdViewCopy_h */
-SWIFT_CLASS("_TtC13VpadnSDKAdKit16VponNativeAdView" )
 
+#import <UIKit/UIKit.h>
+
+@class VponMediaView;
+@class VponNativeAd;
+
+SWIFT_CLASS("_TtC13VpadnSDKAdKit16VponNativeAdView")
 @interface VponNativeAdView : UIView
-@property (nonatomic, weak) IBOutlet UView * _Nullable iconView;
+@property (nonatomic, weak) IBOutlet UIView * _Nullable iconView;
 @property (nonatomic, weak) IBOutlet UIView * _Nullable coverImageView;
 @property (nonatomic, weak) IBOutlet UIView * _Nullable ratingValueView;
 @property (nonatomic, weak) IBOutlet UIView * _Nullable ratingScaleView;
-@property (nonatomic, weak) IBOutlet UView * _Nullable headlineView;
-@property (nonatomic, weak) IBOutlet UView * _Nullable bodyView;
+@property (nonatomic, weak) IBOutlet UIView * _Nullable headlineView;
+@property (nonatomic, weak) IBOutlet UIView * _Nullable bodyView;
 @property (nonatomic, weak) IBOutlet UIView * _Nullable callToActionView;
-@property (nonatomic, weak) IBOutlet UView * _Nullable socialContextView;
+@property (nonatomic, weak) IBOutlet UIView * _Nullable socialContextView;
 @property (nonatomic, weak) IBOutlet VponMediaView * _Nullable mediaView;
+@property (nonatomic, weak) IBOutlet UIView * _Nullable advertise;
 @property (nonatomic, strong) VponNativeAd * _Nullable nativeAd;
-- (nonnull instancetype)initWithFrame:(CGRect) frame OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnul1)coder OBJC_DESIGNATED_INITIALIZER;|
+- (nonnull instancetype)initWithFrame:(CGRect)frame OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
 @end
+
+#endif /* VponNativeAdViewCopy_h */
 ```
 
-Swift (VponNativeAdViewCopy.swift)
-
-```swift
-import UIKit
-import VpadnSDKAdKit
-@MainActor @objc @objcMembers open class VponNativeAdView: UIView {
-@MainActor @objc @IBOutlet weak public var iconView: UIView?
-@MainActor @objc @IBOutlet weak public var coverImageView: UIView?
-@MainActor @objc @IBOutlet weak public var ratingValueView: UIView?
-@MainActor @objc @IBOutlet weak public var ratingScaleView: UIView?
-@MainActor @objc @IBOutlet weak public var headlineView: UIView?
-@MainActor @objc @IBOutlet weak public var bodyView: UIView?
-@MainActor @objc @IBOutlet weak public var callToActionView: UIView?
-@MainActor @objc @IBOutlet weak public var socialContextView: UIView?
-@MainActor @objc @IBOutlet weak public var mediaView: VpadnSDKAdKit.VponMediaView?
-@MainActor @objc public var nativeAd: VpadnSDKAdKit. VponNativeAd?
-}
-```
-
-Back to xid file, you can see IBOutlet in Outlets panel.
-
-### Error Occured After Update AdMob Adapter v2.1.0
----
-
-If you see error when you update to AdMob Adapter v2.1.0:
-
-```
-ld: warning: Could not find or use auto-linked library 'swiftCompatibility56': library 'swiftCompatibility56' not found ld: warning: Could not find or use auto-linked library 'swiftCompatibilityConcurrency': library 'swiftCompatibilityConcurrency' not found ld: warning: Could not find or use auto-linked library 'swiftCompatibilityPacks': library 'swiftCompatibilityPacks' not found ld: warning: Could not find or use auto-linked framework 'CoreAudioTypes': framework 'CoreAudioTypes' not found ld: Undefined symbols: __swift_FORCE_LOAD_$_swiftCompatibility56, referenced from: __swift_FORCE_LOAD_$_swiftCompatibility56_$_AdMobMediationAdapterVpadn in AdMobMediationAdapterVpadn[arm64][3](GADVpadnNativeAdCustomEvent.o) __swift_FORCE_LOAD_$_swiftCompatibilityConcurrency, referenced from: __swift_FORCE_LOAD_$_swiftCompatibilityConcurrency_$_AdMobMediationAdapterVpadn in AdMobMediationAdapterVpadn[arm64][3](GADVpadnNativeAdCustomEvent.o) clang: error: linker command failed with exit code 1 (use -v to see invocation)
-```
-
-Please follow the steps below：
-
-1. New File -> Swift File, create a new .swift any empty content
-2. Click Create Bridging Header (Default) while Xcode ask if you want to add Objective-C Bridging Header
-3. Build again
+Return to your `.xib` file and all 10 `IBOutlet` properties will appear in the Connections Inspector for linking.
 
 # Web
 ---
@@ -329,10 +263,8 @@ Please refer to [Web SDK Callback Function] to implement the Passback Ad.
 [Vpon Proguard Configuration]: {{site.baseurl}}/android/integration-guide/#proguard-configuration
 [Import 3rd-party Library]: {{site.baseurl}}/android/integration-guide/#3rd-party-library
 [Android Mediation Instruction]: {{site.baseurl}}/android/mediation/admob/#customevent
-[Android Test Ads]: {{site.baseurl}}/android/banner#request-for-test-ad
+[Android Test Ads]: {{site.baseurl}}/android/#license-key-for-testing
 [iOS Mediation Instruction]: {{site.baseurl}}/ios/mediation/admob/#customevent
 [iOS Test Ads]: {{site.baseurl}}/ios/banner/#request-for-test-ad
 [Web SDK Callback Function]: {{site.baseurl}}/web/original-banner/#callback
 [Vpon FAE]: mailto:fae@vpon.com
-[FAQ_01.png]: {{site.imgurl}}/FAQ_01.png
-[FAQ_02.png]: {{site.imgurl}}/FAQ_02.png
