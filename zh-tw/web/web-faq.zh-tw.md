@@ -14,28 +14,51 @@ lang:           "zh-tw"
 ### 廣告沒有成功展示時的狀況判斷
 ---
 
-當您的應用程式或網站向 Vpon 發出廣告請求而沒有廣告展示時，您可以從回應的 Log 中初步判斷廣告沒有回傳的原因。
-
-您可以在您的 IDE 或是瀏覽器的開發者工具中，看到類似以下的 Log：<br>
-(以瀏覽器開發者工具為例)
-
-```
-Vpadn-Status-Code -> -2
-Vpadn-Status-Desc -> banner position with ad format not consistent
-Vpadn-Status -> INVALID_REQUEST
-```
-
-請參考以下訊息排除基本問題：
+當您的應用程式或網站向 Vpon 發出廣告請求而沒有廣告展示時，可能是以下幾種狀況：
 
 * SERVER_ERROR：廣告請求失敗，表示 Vpon Ad Server 無法回應您的廣告請求，請盡速與 [Vpon FAE] 聯繫
 * NO_FILL：廣告請求成功，但由於當下的廣告檔期安排，暫無廣告回傳，建議可以稍候再進行測試，或是使用測試廣告以確保每次廣告請求都有廣告回傳
 * INVALID_REQUEST：廣告請求失敗，表示廣告請求中傳入的參數有誤，請檢查是否使用了對應正確平台、版位的 Vpon License Key 來進行廣告請求
 
-如果您仍無法確認沒有廣告展示的原因，請將以上的 Log 提供給 [Vpon FAE]，我們會協助您確認沒有廣告顯示的原因。
+如果您仍無法確認沒有廣告展示的原因，請將以下資訊提供給 [Vpon FAE]，我們會協助您確認沒有廣告顯示的原因：
+
+* License Key
+* 發生時間 (含時區)
+* Vpon SDK 版本
+* App 的 Package Name / Bundle ID 與版本，或網站網址
+* 裝置型號與系統版本，或瀏覽器版本
+* 收到的 Log、errorCode 或 Error
 
 
 # Android
 ---
+
+### 如何確認廣告是否正常展示？
+---
+
+以下說明適用於 Vpon SDK v5.8.0 及以上版本。請在 Logcat 中以 `tag:VPON` 篩選 Log，並確認以下三項是否都有出現 (先後順序可能因廣告格式而不同)：
+
+| 項目 | 正常時會看到 | 沒有看到時，請檢查 |
+|---|---|---|
+| 取得廣告 | App 收到 `onAdLoaded` callback (不會印在 Log 中) | `onAdFailedToLoad` 的 errorCode，以及下方廣告請求失敗的 Log |
+| 廣告出現在畫面上 | `[::Visible::]  response.code : 200` | 廣告是否已加到畫面上，且沒有被隱藏或移出畫面 |
+| 送出曝光 | `[::Impression::]  response.code : 200` | 廣告是否被其他 view 覆蓋、設為半透明，或露出的範圍不足 |
+
+當廣告請求失敗時，會看到類似以下的 Log，格式為 `[狀態碼|狀態|說明]`：
+
+```
+W/VPON: [::AD-REQ-RESPONSE::]  [-8|INVALID_REQUEST|unknown license]
+```
+
+當廣告被其他 view 覆蓋時，會看到類似以下的 Log，列出可見的比例與覆蓋住廣告的 view，請參考 [addFriendlyObstruction]({{site.baseurl}}/zh-tw/android/addfriendlyobstruction/) 進行調整：
+
+```
+W/VPON: [::AbsExposureListener::]  <License Key>: Visible ratio (32.41%) is not reach. Because:
+{
+OnScreen(100.00%) - Overlap(67.59%, android.view.View{df7d81e VFED..C.. ........ 0,275-1080,878} = 32.41%
+}
+```
+
 
 ### 導入 Vpon SDK 時發現需要提供多種 Privacy Permission，請問是否所有的 Permission 都需要加入呢？
 ---
@@ -144,9 +167,35 @@ Vpon 目前以自訂事件的方式支援 AdMob (Google Ad Manager) Native Ad Me
 Vpon 提供測試廣告，請參考 [Android 測試廣告]呼叫測試廣告，以便測試。
 
 
-
 # iOS
 ---
+
+### 如何確認廣告是否正常展示？
+---
+
+以下說明適用於 Vpon SDK v5.8.0 及以上版本。請將 `logLevel` 設為 `.default`，在 Xcode Console 中以 `<VPON>` 篩選 Log，並依序確認以下三項：
+
+| 項目 | 正常時會看到 | 沒有看到時，請檢查 |
+|---|---|---|
+| 取得廣告 | `[AD LIFECYCLE] Received invoked` | 是否已呼叫 `initializeSdk()`，以及 App 收到的 Error |
+| 廣告出現在畫面上 | `[AD LIFECYCLE] OnShow invoked` | 廣告是否已加到畫面上，且沒有被隱藏或移出畫面 |
+| 送出曝光 | `Send on impression successfully (1/1)` | 廣告是否被其他 view 覆蓋、設為半透明，或露出的範圍不足 |
+
+當沒有取得廣告時，App 會收到類似以下的 Error。SERVER_ERROR、NO_FILL、INVALID_REQUEST 都會回傳相同的 Error，無法從 App 端分辨：
+
+```
+Error Domain=com.vpon.vpadnsdk Code=-999 "No ads"
+```
+
+當廣告被其他 view 覆蓋時，會看到類似以下的 Log，列出可見的比例與覆蓋住廣告的 view，請參考 [addFriendlyObstruction]({{site.baseurl}}/zh-tw/ios/addfriendlyobstruction/) 進行調整：
+
+```
+<VPON> [ERROR] [AD VIEWABILITY]  <License Key>: Visible ratio (39.999996%) is not reached.  Because: 
+{
+ OnScreen(100.0%) - Overlap(60.0%, <UIView: 0x102028ca0; frame = (41 100; 300 150); ...> = 60.0%,
+}
+```
+
 
 ### Vpon 支援 AdMob (Google Ad Manager) Native Ad Mediation 嗎？
 ---
@@ -278,8 +327,21 @@ ld: warning: Could not find or use auto-linked library 'swiftCompatibility56': l
 2. Xcode 會自動彈窗詢問是否新增 Objective-C Bridging Header -> 點擊 Create Bridging Header（預設的選項)
 3. 重新 build 即可
 
+
 # Web
 ---
+
+### 如何查看廣告請求的回應狀態？
+---
+
+您可以在瀏覽器的開發者工具中，看到類似以下的 Log：
+
+```
+Vpadn-Status-Code -> -2
+Vpadn-Status-Desc -> banner position with ad format not consistent
+Vpadn-Status -> INVALID_REQUEST
+```
+
 
 ### 廣告請求回應為 NO_FILL，還有什麼方法可以進行測試？
 ---
@@ -318,7 +380,6 @@ Vpon 提供沒有廣告回傳時的 Callback Function，請參考 [Web SDK Callb
         }
   </script>
 ```
-
 
 
 [Android SDK 權限說明]: {{site.baseurl}}/zh-tw/android/integration-guide/#加入-permission

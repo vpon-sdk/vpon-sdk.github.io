@@ -11,30 +11,54 @@ lang:           "en"
 # General
 ---
 
-
 ### Troubleshooting When No Ads To Show
 ---
-You can try to troubleshoot why are ads not showing via the Log in your console after you sent ad requests from your application or website.
 
-You can find Log as below in your IDE or the tool for Web Developers in your browser. Take the tool for Web Developer as an example, you can see Log as below after you sent an ad request:<br>
+When no ad is shown after your application or website sent an ad request to Vpon, it could be one of the situations below:
 
-```
-Vpadn-Status-Code -> -2
-Vpadn-Status-Desc -> banner position with ad format not consistent
-Vpadn-Status -> INVALID_REQUEST
-```
-<br>
-Please find the message below to troubleshoot:
-
-* SERVER_ERROR: The ad request was unsuccessful since the server was unabilable temporary. Please contact [Vpon FAE] if you see this message.
+* SERVER_ERROR: The ad request was unsuccessful since the server was temporarily unavailable. Please contact [Vpon FAE] if you see this message.
 * NO_FILL: The ad request was successful. But you won't see Vpon ad since there was no appropriate ad to deliver in the period. Please try to send the request later or request our test ads for your testing.
-* INVALID_REQUEST: The ad request was invalid. Please confirm that you have applied a correct License Key with right platform and ad format setting to request ads.
+* INVALID_REQUEST: The ad request was invalid. Please confirm that you have applied a correct License Key with the right platform and ad format setting to request ads.
 
-Please send the Log to [Vpon FAE] if you have any further question about these.
+If you still cannot find out why ads are not showing, please send the information below to [Vpon FAE]:
+
+* License Key
+* Time of occurrence (with time zone)
+* Vpon SDK version
+* Package name / Bundle ID and version of your app, or the URL of your website
+* Device model and OS version, or browser version
+* The Log, errorCode or Error you received
 
 
 # Android
 ---
+
+### How Can I Check If The Ad Is Displayed Properly?
+---
+
+The instructions below apply to Vpon SDK v5.8.0 and above. Please filter the Log by `tag:VPON` in Logcat, and check if all of the three items below occur (the order may vary by ad format):
+
+| Item | What you will see | If not, please check |
+|---|---|---|
+| Ad received | Your app receives the `onAdLoaded` callback (not printed in the Log) | The errorCode of `onAdFailedToLoad`, and the Log of a failed ad request below |
+| Ad shown on the screen | `[::Visible::]  response.code : 200` | Whether the ad has been added to the screen, and is not hidden or moved off the screen |
+| Impression sent | `[::Impression::]  response.code : 200` | Whether the ad is covered by other views, translucent, or not sufficiently exposed |
+
+When an ad request fails, you will see Log as below. The format is `[Status Code|Status|Description]`:
+
+```
+W/VPON: [::AD-REQ-RESPONSE::]  [-8|INVALID_REQUEST|unknown license]
+```
+
+When the ad is covered by other views, you will see Log as below, which shows the visible ratio and the view that covers the ad. Please refer to [addFriendlyObstruction]({{site.baseurl}}/android/addfriendlyobstruction/) to adjust it:
+
+```
+W/VPON: [::AbsExposureListener::]  <License Key>: Visible ratio (32.41%) is not reach. Because:
+{
+OnScreen(100.00%) - Overlap(67.59%, android.view.View{df7d81e VFED..C.. ........ 0,275-1080,878} = 32.41%
+}
+```
+
 
 ### Is It Necessary To Add All Vpon Recommend Privacy Permissions To My App?
 ---
@@ -147,9 +171,35 @@ Vpon support to display Native Ad via AdMob (Google Ad Manager) Custom Event. Pl
 Please try to request Vpon Test Ads for your testing. To display Vpon Test Ads, please refer to [Android Test Ads].
 
 
-
 # iOS
 ---
+
+### How Can I Check If The Ad Is Displayed Properly?
+---
+
+The instructions below apply to Vpon SDK v5.8.0 and above. Please set `logLevel` to `.default`, filter the Log by `<VPON>` in Xcode Console, and check the three items below in order:
+
+| Item | What you will see | If not, please check |
+|---|---|---|
+| Ad received | `[AD LIFECYCLE] Received invoked` | Whether `initializeSdk()` has been called, and the Error your app receives |
+| Ad shown on the screen | `[AD LIFECYCLE] OnShow invoked` | Whether the ad has been added to the screen, and is not hidden or moved off the screen |
+| Impression sent | `Send on impression successfully (1/1)` | Whether the ad is covered by other views, translucent, or not sufficiently exposed |
+
+When no ad is returned, your app will receive an Error as below. SERVER_ERROR, NO_FILL and INVALID_REQUEST all return the same Error and cannot be told apart in the app:
+
+```
+Error Domain=com.vpon.vpadnsdk Code=-999 "No ads"
+```
+
+When the ad is covered by other views, you will see Log as below, which shows the visible ratio and the view that covers the ad. Please refer to [addFriendlyObstruction]({{site.baseurl}}/ios/addfriendlyobstruction/) to adjust it:
+
+```
+<VPON> [ERROR] [AD VIEWABILITY]  <License Key>: Visible ratio (39.999996%) is not reached.  Because: 
+{
+ OnScreen(100.0%) - Overlap(60.0%, <UIView: 0x102028ca0; frame = (41 100; 300 150); ...> = 60.0%,
+}
+```
+
 
 ### Can I Display Native Ad Via AdMob (Google Ad Manager)?
 
@@ -285,6 +335,18 @@ Please follow the steps below：
 # Web
 ---
 
+### How Can I Check The Status Of An Ad Request?
+---
+
+You can see Log as below in the developer tools of your browser:
+
+```
+Vpadn-Status-Code -> -2
+Vpadn-Status-Desc -> banner position with ad format not consistent
+Vpadn-Status -> INVALID_REQUEST
+```
+
+
 ### How Can I Test The Ads If I Got NO_FILL?
 ---
 
@@ -323,7 +385,6 @@ Please refer to [Web SDK Callback Function] to implement the Passback Ad.
         }
   </script>
 ```
-
 
 
 [Android SDK Permission Setting]: {{site.baseurl}}/android/integration-guide/#permission
