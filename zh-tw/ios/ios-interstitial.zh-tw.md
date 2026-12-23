@@ -234,8 +234,10 @@ extension VponSdkInterstitialViewController: VponFullScreenContentDelegate {
 當廣告露出在頁面上並達到曝光標準後，會印出以下的 Log 代表有送出廣告曝光：
 
 ```
-<VPON> [NOTE] Send impression successfully
+<VPON> [NOTE] Send on impression successfully (1/1)
 ```
+
+> **Note:** Vpon SDK v5.8.0 之前的版本，Log 為 `<VPON> [NOTE] Send impression successfully`。
 
 
 ### Sample Code

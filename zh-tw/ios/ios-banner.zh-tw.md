@@ -151,7 +151,7 @@ bannerView?.load(request)
 }
 
 - (void)bannerView:(VponBannerView *)bannerView didFailToReceiveAdWithError:(NSError *)error {
-	// Invoked if received ad fail, check this callback to indicates what type of failure occurred
+	// Invoked if the ad failed to load, see error for details
 }
 
 - (void)bannerViewDidRecordImpression:(VponBannerView *)bannerView {
@@ -179,7 +179,7 @@ extension VponSdkBannerViewController: VponBannerViewDelegate {
 	}
 
 	func bannerView(_ bannerView: VponBannerView, didFailToReceiveAdWithError error: Error) {
-		// Invoked if received ad fail, check this callback to indicates what type of failure occurred
+		// Invoked if the ad failed to load, see error for details
 	}
 
 	func bannerViewDidRecordImpression(_ bannerView: VponBannerView) {
@@ -235,8 +235,10 @@ bannerView = VponBannerView(adSize: .mediumRectangle())
 當廣告露出在頁面上並達到曝光標準後，會印出以下的 Log 代表有送出廣告曝光：
 
 ```
-<VPON> [NOTE] Send impression successfully
+<VPON> [NOTE] Send on impression successfully (1/1)
 ```
+
+> **Note:** Vpon SDK v5.8.0 之前的版本，Log 為 `<VPON> [NOTE] Send impression successfully`。
 
 
 ### Sample Code

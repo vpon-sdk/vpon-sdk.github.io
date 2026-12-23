@@ -11,113 +11,54 @@ lang:            "en"
 # General
 ---
 
-
 ### Troubleshooting When No Ads To Show
 ---
-You can try to troubleshoot why are ads not showing via the Log in your console after you sent ad requests from your application or website.
 
-You can find Log as below in your IDE or the tool for Web Developers in your browser. Take the tool for Web Developer as an example, you can see Log as below after you sent an ad request:<br>
+When no ad is shown after your application or website sent an ad request to Vpon, it could be one of the situations below:
 
-```
-Vpadn-Status-Code -> -2
-Vpadn-Status-Desc -> banner position with ad format not consistent
-Vpadn-Status -> INVALID_REQUEST
-```
-<br>
-Please find the message below to troubleshoot:
-
-* SERVER_ERROR: The ad request was unsuccessful since the server was unabilable temporary. Please contact [Vpon FAE] if you see this message.
+* SERVER_ERROR: The ad request was unsuccessful since the server was temporarily unavailable. Please contact [Vpon FAE] if you see this message.
 * NO_FILL: The ad request was successful. But you won't see Vpon ad since there was no appropriate ad to deliver in the period. Please try to send the request later or request our test ads for your testing.
-* INVALID_REQUEST: The ad request was invalid. Please confirm that you have applied a correct License Key with right platform and ad format setting to request ads.
+* INVALID_REQUEST: The ad request was invalid. Please confirm that you have applied a correct License Key with the right platform and ad format setting to request ads.
 
-Please send the Log to [Vpon FAE] if you have any further question about these.
+If you still cannot find out why ads are not showing, please send the information below to [Vpon FAE]:
 
-
-# Android
----
-
-### Is It Necessary To Add All Vpon Recommend Privacy Permissions To My App?
----
-
-No, please refer to [Android SDK Permission Setting] to add required permissions. And you can add the optional permissions for your requirement.
-
-Since that the optional permissions will help us to optimize ad performance and user experience, we recommend that you can add the optional permissions on the occasion that can be complicant with the platform restrictions and privacy regulation.
-
-
-<br>
-
-### Errors Occurred While Importing Vpon SDK
----
-
-Please refer to the instruction below to simply troubleshoot and fix the errors.
-
-#### Retrofit Library
-
-```
-E/AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
-    java.lang.RuntimeException: An error occurred while executing doInBackground()
-        at android.os.AsyncTask$3.done(AsyncTask.java:353)
-        ...
-     Caused by: java.lang.NoClassDefFoundError: Failed resolution of: Lretrofit2/Retrofit$Builder;
-        at vpadn.bt.a(RestUtil.java:161)
-        at vpadn.af$c.a(VponNativeAdController.java:1747)
-        ...
-     Caused by: java.lang.ClassNotFoundException: Didn't find class "retrofit2.Retrofit$Builder" on path:...
-        at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:125)
-        at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
-        at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
-        ...
-        Suppressed: java.io.IOException: No original dex files found for dex location /data/app/com.lilylee.vpon.vponnative-djN4vBXtkLUW-YF0pezrHQ==/split_lib_resources_apk.apk
-        at dalvik.system.DexFile.openDexFileNative(Native Method)
-        at dalvik.system.DexFile.openDexFile(DexFile.java:353)
-        at dalvik.system.DexFile.<init>(DexFile.java:100)
-        ...
-```
-
-Vpon SDK uses Retrofit internally. When integrating via Gradle and Vpon's Maven repository, Retrofit is automatically resolved as a transitive dependency. This error occurs only if the SDK was imported manually without its transitive dependencies—please refer to [Import 3rd-party Library].
-
-
-#### minSdkVersion
-
-```
-Manifest merger failed : uses-sdk:minSdkVersion 19 cannot be smaller than version 21 declared in library [com.vpon:vpadnSDK:5.8.0]
-    Suggestion: use a compatible library with a minSdk of at most 19,
-        or increase this project's minSdk version to at least 21,
-        ...
-```
-
-Vpon SDK supports minSdkVersion Android 5.0 (API Level 21) and above. Please make sure you have adjusted the minSdkVersion of your app to API Level 21 or above.
-
-
-<!-- #### VpadnActivity
-
-```
-E/VPADN: [::VponInterstitialAdController::]  Don't add com.vpadn.widget.VpadnActivity to your AndroidManifest.xml
-```
-
-Please follow [Vpon 串接說明文件] to add VpadnActivity in your AndroidManifest.xml
-如果您要使用 Vpon 的插頁廣告的話，請務必按照 [Vpon 串接說明文件]，在您的 AndroidManifest.xml 中加入 VpadnActivity -->
-
-<br>
-
-### Can I Display Native Ad Via AdMob (Google Ad Manager)?
-
----
-
-Vpon support to display Native Ad via AdMob (Google Ad Manager) Custom Event. Please refer to [Android Mediation Instruction] to finish your setting on AdMob.
-
-
-<br>
-
-### How Can I Test The Ads Uf I Got NO_FILL?
----
-
-Please try to request Vpon Test Ads for your testing. To display Vpon Test Ads, please refer to [Android Test Ads].
-
+* License Key
+* Time of occurrence (with time zone)
+* Vpon SDK version
+* Package name / Bundle ID and version of your app, or the URL of your website
+* Device model and OS version, or browser version
+* The Log, errorCode or Error you received
 
 
 # iOS
 ---
+
+### How Can I Check If The Ad Is Displayed Properly?
+---
+
+The instructions below apply to Vpon SDK v5.8.0 and above. Please set `logLevel` to `.default`, filter the Log by `<VPON>` in Xcode Console, and check the three items below in order:
+
+| Item | What you will see | If not, please check |
+|---|---|---|
+| Ad received | `[AD LIFECYCLE] Received invoked` | Whether `initializeSdk()` has been called, and the Error your app receives |
+| Ad shown on the screen | `[AD LIFECYCLE] OnShow invoked` | Whether the ad has been added to the screen, and is not hidden or moved off the screen |
+| Impression sent | `Send on impression successfully (1/1)` | Whether the ad is covered by other views, translucent, or not sufficiently exposed |
+
+When no ad is returned, your app will receive an Error as below. SERVER_ERROR, NO_FILL and INVALID_REQUEST all return the same Error and cannot be told apart in the app:
+
+```
+Error Domain=com.vpon.vpadnsdk Code=-999 "No ads"
+```
+
+When the ad is covered by other views, you will see Log as below, which shows the visible ratio and the view that covers the ad. Please refer to [addFriendlyObstruction] to adjust it:
+
+```
+<VPON> [ERROR] [AD VIEWABILITY]  <License Key>: Visible ratio (39.999996%) is not reached.  Because: 
+{
+ OnScreen(100.0%) - Overlap(60.0%, <UIView: 0x102028ca0; frame = (41 100; 300 150); ...> = 60.0%,
+}
+```
+
 
 ### Can I Display Native Ad Via AdMob (Google Ad Manager)?
 
@@ -215,56 +156,8 @@ SWIFT_CLASS("_TtC13VpadnSDKAdKit16VponNativeAdView")
 
 Return to your `.xib` file and all 10 `IBOutlet` properties will appear in the Connections Inspector for linking.
 
-# Web
----
 
-### How Can I Test The Ads If I Got NO_FILL?
----
-
-Please follow the sample code below to replace the parameter of vpon_ad_test from `0` to `1` to get Vpon Test Ads for your testing.
-
-
-```html
-<vpon vpon_ad_test="1"
-          vpon_ad_licensy_key="License Key"
-          vpon_ad_format="320x50_mb"
-          debug="true"></vpon>
-<script type="text/javascript"  src="https://m.vpon.com/sdk/vpadn-sdk.js"> </script>
-```
-
-<br>
-
-### Can I Set Up Passback Ad For Vpon Mobile Web Ads?
----
-
-Please refer to [Web SDK Callback Function] to implement the Passback Ad.
-
-```html
-<vpon vpon_ad_test="0"
-        vpon_ad_licensy_key="License Key"
-        vpon_ad_format="320x50_mb"
-        debug="true"
-        ad_request_callback="vponCallBackMethod"></vpon>
-  <script type="text/javascript"  src="https://m.vpon.com/sdk/vpadn-sdk.js"> </script>
-  <script>
-        function vponCallBackMethod(adStatus) {
-          if (adStatus != 0) {
-            // No ads, do something here.
-          } else {
-            // Ad Received.
-          }
-        }
-  </script>
-```
-
-
-
-[Android SDK Permission Setting]: {{site.baseurl}}/android/integration-guide/#permission
-[Vpon Proguard Configuration]: {{site.baseurl}}/android/integration-guide/#proguard-configuration
-[Import 3rd-party Library]: {{site.baseurl}}/android/integration-guide/#3rd-party-library
-[Android Mediation Instruction]: {{site.baseurl}}/android/mediation/admob/#customevent
-[Android Test Ads]: {{site.baseurl}}/android/#license-key-for-testing
 [iOS Mediation Instruction]: {{site.baseurl}}/ios/mediation/admob/#customevent
 [iOS Test Ads]: {{site.baseurl}}/ios/banner/#request-for-test-ad
-[Web SDK Callback Function]: {{site.baseurl}}/web/original-banner/#callback
 [Vpon FAE]: mailto:fae@vpon.com
+[addFriendlyObstruction]: {{site.baseurl}}/ios/addfriendlyobstruction/

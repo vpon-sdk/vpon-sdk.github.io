@@ -423,8 +423,10 @@ Please note that following settings which might cause the ad invisible on the sc
 Please help to check if below log printed after the ad display and match the viewability standard:
 
 ```
-<VPON> [NOTE] Send impression successfully
+<VPON> [NOTE] Send on impression successfully (1/1)
 ```
+
+> **Note:** For versions prior to Vpon SDK v5.8.0, the Log is `<VPON> [NOTE] Send impression successfully`.
 
 
 ### Sample Code

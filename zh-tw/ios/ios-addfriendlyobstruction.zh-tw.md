@@ -29,8 +29,16 @@ lang: "zh-tw"
 當 adview 因為被其它 view(s) 覆蓋住而造成無法成功送出 Impression 時，您會看到類似以下的 Log 提示您覆蓋住廣告的 view(s)：
 
 ```
-<VPON> [ERROR] [AD VIEWABILITY] 8a808182447617bf0144d414ff2a3db1: OnScreen ratio (2.67%) is not reach.
-<VPON> [ERROR] [AD VIEWABILITY] 8a808182447617bf0144d414ff2a3db1: Visible ratio (40.00%) is not reach. Because: { OnScreen(100.00%) - Overlap(60.00%, <UIView: 0x10ec0d990; frame = (37.6667 465; 180 300); autoresize = RM+BM; layer = <CALayer: 0x283117a60>>) = 40.00%, }
+<VPON> [ERROR] [AD VIEWABILITY]  <License Key>: Visible ratio (39.999996%) is not reached.  Because: 
+{
+ OnScreen(100.0%) - Overlap(60.0%, <UIView: 0x102028ca0; frame = (41 100; 300 150); ...> = 60.0%,
+}
+```
+
+如果是廣告露出在畫面上的範圍不足，則會看到類似以下的 Log：
+
+```
+<VPON> [ERROR] [AD VIEWABILITY]  <License Key>: OnScreen ratio (9.78%) is not reached.
 ```
 
 請先根據以上 Log，確認覆蓋住廣告的 view(s) 是否可以進行調整，如果確實無法修改，請確認該 view 在視覺上不會影響廣告展示 (alpha = 0, Hidden)，再參考以下範例，在建立 `VponAdRequest` 物件時，將該 view 設為 Friendly Obstruction：
@@ -62,8 +70,10 @@ request.addFriendlyObstruction(obstructView, purpose: .notVisible, description: 
 設置完成後，請確認當廣告露出在頁面上並達到曝光標準後，有印出以下的 Log 代表廣告有成功曝光：
 
 ```
-<VPON> [NOTE] Send impression successfully
+<VPON> [NOTE] Send on impression successfully (1/1)
 ```
+
+> **Note:** Vpon SDK v5.8.0 之前的版本，Log 為 `<VPON> [NOTE] Send impression successfully`。
 
 
 ## 透過 AdMob Mediation 的設定方式 {#admob}
@@ -75,8 +85,16 @@ request.addFriendlyObstruction(obstructView, purpose: .notVisible, description: 
 當 adview 因為被其它 view(s) 覆蓋住而造成無法成功送出 Impression 時，您會看到類似以下的 Log 提示您覆蓋住廣告的 view(s)：
 
 ```
-<VPON> [ERROR] [AD VIEWABILITY] 8a808182447617bf0144d414ff2a3db1: OnScreen ratio (2.67%) is not reach.
-<VPON> [ERROR] [AD VIEWABILITY] 8a808182447617bf0144d414ff2a3db1: Visible ratio (40.00%) is not reach. Because: { OnScreen(100.00%) - Overlap(60.00%, <UIView: 0x10ec0d990; frame = (37.6667 465; 180 300); autoresize = RM+BM; layer = <CALayer: 0x283117a60>>) = 40.00%, }
+<VPON> [ERROR] [AD VIEWABILITY]  <License Key>: Visible ratio (39.999996%) is not reached.  Because: 
+{
+ OnScreen(100.0%) - Overlap(60.0%, <UIView: 0x102028ca0; frame = (41 100; 300 150); ...> = 60.0%,
+}
+```
+
+如果是廣告露出在畫面上的範圍不足，則會看到類似以下的 Log：
+
+```
+<VPON> [ERROR] [AD VIEWABILITY]  <License Key>: OnScreen ratio (9.78%) is not reached.
 ```
 
 請先根據以上 Log，確認覆蓋住廣告的 view(s) 是否可以進行調整，如果確實無法修改，請確認該 view 在視覺上不會影響廣告展示 (alpha = 0, Hidden)，再參考以下範例，將該 view 設為 Friendly Obstruction。橫幅廣告、插頁廣告與原生廣告都使用同一個 `Extras`（Objective-C 為 `GADExtras`）：
@@ -118,8 +136,10 @@ request.register(extra)
 設置完成後，請確認當廣告露出在頁面上並達到曝光標準後，有印出以下的 Log 代表廣告有成功曝光：
 
 ```
-<VPON> [NOTE] Send impression successfully
+<VPON> [NOTE] Send on impression successfully (1/1)
 ```
+
+> **Note:** Vpon SDK v5.8.0 之前的版本，Log 為 `<VPON> [NOTE] Send impression successfully`。
 
 
 ## Purpose of Friendly Obstruction
