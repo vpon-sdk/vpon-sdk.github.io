@@ -26,7 +26,7 @@ CocoaPods 负责管理 Xcode 专案的程式库相依性，开发者可以利用
 1.3 在 target 中加入欲导入的 SDK 版本，以`有无指定 SDK 版本`来区分：
 
 * 无指定版本，自动下载最新版本`(建议使用)`：填入 `pod 'VpadnSDK'`
-* 有指定版本(以 SDK {{site.i_version}} 为例)：填入`pod 'VpadnSDK', '~>{{site.i_version}}'`
+* 有指定版本(以 SDK 5.8.0 为例)：填入`pod 'VpadnSDK', '~>5.8.0'`
 
 ![]({{site.imgurl}}/cocoapods_1.png)
 

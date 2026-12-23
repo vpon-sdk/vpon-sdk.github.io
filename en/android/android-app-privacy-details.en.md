@@ -70,8 +70,10 @@ Please note that this is a general guideline for the data that Vpon SDK might co
 
 | <b>Type of Data</b> | <b>Description</b> | <b>Data Collected</b> | <b> Data Shared | <b>Data Usage</b> |
 |:--------------------|:-------------------|:----------------------|:----------------|:------------------|
-| Photos | A user’s photos. | Y <br> Data is processed ephemerally | N | Advertising or marketing (with user consent)  |
-| Videos | A user’s videos. | Y <br> Data is processed ephemerally | N | Advertising or marketing (with user consent)  |
+| Photos | A user’s photos. | N | N | |
+| Videos | A user’s videos. | N | N | |
+
+> **Note:** Vpon SDK does not read or upload user photos or videos; some MRAID creatives may use `storePicture` to save an ad image to the device gallery (write-only; data does not leave the device).
 
 ## Audio files
 
@@ -131,5 +133,5 @@ Please note that this is a general guideline for the data that Vpon SDK might co
 
 
 [Google Play Policy Annoucement]: https://support.google.com/googleplay/android-developer/answer/10787469
-[custom ad request parameters]: https://wiki.vpon.com/android/advanced/
+[custom ad request parameters]: {{site.baseurl}}/android/custom-request-params/
 [Google Play Ad Policy]: https://support.google.com/googleplay/android-developer/answer/9857753?hl=en&sjid=3342757706590474119-AP

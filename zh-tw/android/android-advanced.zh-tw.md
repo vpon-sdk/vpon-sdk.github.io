@@ -27,13 +27,6 @@ builder.setBirthday(Date);
 builder.setLocation(Location);
 // Set user's location if available
 
-builder.setMaxAdContentRating(String);
-// To set up the maximum content rating filter
-builder.setTagForUnderAgeOfConsent(-1);
-// To set up if the ads will be displayed only to the specific ages of audience
-builder.tagForChildDirectedTreatment(-1);
-// To set up if the ads will be displayed to childern specific
-
 builder.addKeyword(String);
 builder.addKeywords(Set<String>);
 ```
@@ -78,8 +71,8 @@ HashMap<String, Object> contentData = new HashMap<>();
 contentData.put("key1", "Vpon");
 contentData.put("key2", 1.2);
 contentData.put("key3", true);
-bundle.putSerializable(AD_CONTENT_DATA, contentData);
-bundle.putSerializable(AD_CONTENT_URL, "https://www.vpon.com/zh-hant/");
+bundle.putSerializable(VpadnAdapter.AD_CONTENT_DATA, contentData);
+bundle.putSerializable(VpadnAdapter.AD_CONTENT_URL, "https://www.vpon.com/zh-hant/");
 builder.addNetworkExtrasBundle(VpadnAdapter.class, bundle);
 
 adLoader.loadAd(builder.build());
@@ -95,44 +88,13 @@ HashMap<String, Object> contentData = new HashMap<>();
 contentData.put("key1", "Vpon");
 contentData.put("key2", 1.2);
 contentData.put("key3", true);
-bundle.putSerializable(AD_CONTENT_DATA, contentData);
-bundle.putSerializable(AD_CONTENT_URL, "https://www.vpon.com/zh-hant/");
+bundle.putSerializable(VpadnAdapter.AD_CONTENT_DATA, contentData);
+bundle.putSerializable(VpadnAdapter.AD_CONTENT_URL, "https://www.vpon.com/zh-hant/");
 builder.addNetworkExtrasBundle(VpadnAdapter.class, bundle);
 
 adLoader.loadAd(builder.build());
 ```
 
-
-<!-- 
->**Note:** 關於自定義參數值的參考值，請參考以下說明
-
-
-## MaxAdContentRating
-
-|Constant|Description|
-|:------|:---------|
-|T| For teenager|
-|PG| For parent guardian|
-|MA| For mature adult|
-|G| For general, any one, include child age under|
-
-## TagForUnderAgeOfConsent
-
-|Constant|Description|
-|:------|:---------|
-|1|TAG_FOR_UNDER_AGE_OF_CONSENT_TRUE|
-|0|TAG_FOR_UNDER_AGE_OF_CONSENT_FALSE|
-|-1|(Default Value)<br>TAG_FOR_UNDER_AGE_OF_CONSENT_UNSPECIFIED|
-
-## TagForChildDirectedTreatment
-
-|Constant|Description|
-|:------|:---------|
-|1|TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE|
-|0|TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE|
-|-1|(Default Value)<br>TAG_FOR_CHILD_DIRECTED_TREATMENT_UNSPECIFIED|
-
- -->
 
 <!-- # Corona User
 ---

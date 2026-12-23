@@ -47,7 +47,7 @@ Run `pod init` from the terminal, in the same directory as the project file (.xc
 In the Podfile, publishers also have to add the description in the `target` about what Vpon SDK version they want to integrate. The description depends on `whether the publishers assign the version of SDK` :
 
 * Unassigned , system will download the latest version automatically `(Recommend)` : input `pod 'VpadnSDK'`
-* Assigned (Take SDK {{site.i_version}} for example) : input `pod 'VpadnSDK', '~>{{site.i_version}}'`
+* Assigned (Take SDK 5.8.0 for example) : input `pod 'VpadnSDK', '~>5.8.0'`
 
 ![]({{site.imgurl}}/cocoapods_1.png)
 

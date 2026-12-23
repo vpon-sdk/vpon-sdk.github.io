@@ -15,7 +15,7 @@ lang:           "zh-tw"
 
 1. 導入 SDK 到您的專案中
 2. 加入所需的 3rd-party Library
-3. 在 AndroidManifest.xml 中宣告 com.vpadn.widget.VponActivity
+3. 確認 AndroidManifest.xml 中的 Activity 設定（VponAdActivity 已由 SDK 宣告）
 4. 在 AndroidManifest.xml 中設定必要的 Permission
 5. 在 Application 或 MainActivity 初始化 SDK
 
@@ -77,42 +77,33 @@ dependencies {
 
 # 3rd-party Library
 ---
-從 `4.8.0` 版開始，Vpon SDK 引入第三方的 Library － Retrofit，請參考以下方法導入 Retrofit：
+透過 Gradle 與 Vpon Maven Repository 導入 Vpon SDK 時，Gradle 會自動帶入以下相依套件，無需手動加入：
 
-1. 手動下載導入：[由此直接下載] Retrofit 的 jar 檔並導入專案中
-2. 透過 Maven 導入：在 App 層級下的 build.gradle 的 dependencies 中加入以下內容導入 Retrofit：
+* `com.squareup.retrofit2:retrofit`
+* `org.jetbrains.kotlin:kotlin-stdlib`
+* `org.jetbrains.kotlinx:kotlinx-coroutines-android`
+* `com.google.android.gms:play-services-appset`
 
-```xml
+請在 App 層級的 `build.gradle` 中手動加入以下兩個套件：
+
+* `com.google.android.gms:play-services-ads-identifier` 18.1.0：在 Vpon SDK 中為 `compileOnly` 相依，若您的專案尚未引入該套件（例如透過 `play-services-ads`），請手動加入。
+* `androidx.constraintlayout:constraintlayout` 2.1.4 以上：若您的專案尚未引入該套件，請手動加入。
+
+```groovy
 dependencies {
-    implementation 'com.squareup.retrofit2:retrofit:2.6.2'
-    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.6.21'
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4'
-
-    <!-- Import required Google Play Service -->
-    implementation 'com.google.android.gms:play-services-ads-identifier:17.0.0'
-    <!-- Import required dependency if you are using Vpon SDK v5.3.2 and above -->
-    implementation 'com.google.android.gms:play-services-appset:16.0.0'
+    // 若專案尚未引入 Google Play Services Ads Identifier，請手動加入
+    implementation 'com.google.android.gms:play-services-ads-identifier:18.1.0'
+    // 若專案尚未引入 ConstraintLayout（2.1.4 以上），請手動加入
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 }
 ```
 
 
-# 宣告 VponActivity
+# VponAdActivity
 ---
-請在您的 AndroidManifest.xml 加入以下內容：
+Vpon SDK 已在 SDK 本身的 AndroidManifest.xml 中宣告 `com.vpon.ads.VponAdActivity`，建置時會由 manifest merger 自動併入您的 App，不需要在您的 AndroidManifest.xml 中手動加入。
 
-```xml
-<!-- Please add below script if you're using SDK v5.0.2 or above-->
-<activity android:name="com.vpon.ads.VponAdActivity"
-android:configChanges="orientation|keyboardHidden|navigation|keyboard|screenLayout|uiMode|screenSize|smallestScreenSize"
-android:theme="@android:style/Theme.Translucent"
-android:hardwareAccelerated="true"/>
-
-```
-
-> **Note**：上面**每一個**屬性都不能少，其值都需要相同！
-
-
-此外，由於 Vpon SDK 4 開始支援影音形式的廣告，建議您在放置廣告的 Activity 中加入硬體加速，請參考如下：
+建議您在放置廣告的 Activity 中加入硬體加速，請參考如下：
 
 ```xml
 <activity
@@ -209,5 +200,3 @@ public class CustomApplication extends Application {
 [2]:{{ site.baseurl }}/zh-tw/android/interstitial/
 [3]:{{ site.baseurl }}/zh-tw/android/native/
 [4]:{{ site.baseurl }}/zh-tw/android/mediation/
-[5]:{{ site.baseurl }}/zh-tw/android/outstream/
-[由此直接下載]: https://github.com/square/retrofit

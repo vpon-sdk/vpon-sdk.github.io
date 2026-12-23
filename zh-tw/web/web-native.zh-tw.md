@@ -94,11 +94,10 @@ Vpon Mobile Web SDK 提供沒有廣告回傳時的 Callback Function，讓您能
 |:--------------------:|:---------------------------------------:|:-------:|:-------------------------:|
 |vpon\_ad\_licensy\_key| 廣告版位 ID                                  | Y       | <font color="red">輸入 Vpon License Key</font>|
 |vpon\_ad\_format      | 原生廣告格式<br>na                        | Y       | "na"
-|vpon\_ad\_test        | 是否拉取測試廣告                           | N       | 1(是)/0(否)<br>預設為 "1"
+|vpon\_ad\_test        | 是否拉取測試廣告                           | N       | 1(是)/0(否)<br>預設為 "0"
 |vpon\_na\_layout      | 原生廣告版型                              | N       | 請參考[原生廣告版型]<br>預設為"0"
 |vpon\_na\_min         | Main Image 尺吋<br>(1) 1200x627<br>(2) 627x627 | N       | "1200x627"
 |debug                 | 是否在 console 顯示 debug 資訊             | N       | true/false<br>預設為 "false"
-|openTab               | 是否開啓新 tab 顯示 廣告內容                | N       | true/false<br>預設為 "true"
 |ad\_request\_callback | 沒有廣告回傳時的 Callback Function         | N       | 請參考 [Callback]
 
 <br>
@@ -314,8 +313,10 @@ visibility: hidden;
 
 ```html
 <vpon vpon_ad_test="0"
-       vpon_ad_licensy_key="Your License Key for Banner"
-       vpon_ad_format="320x50_mb"
+       vpon_ad_licensy_key="Your License Key"
+       vpon_ad_format="na"
+       vpon_na_layout="0"
+       vpon_na_min="1200x627"
        debug="true"></vpon>
       <script type="text/javascript"  src="https://m.vpon.com/sdk/vpadn-sdk.js"> </script>
 <style>

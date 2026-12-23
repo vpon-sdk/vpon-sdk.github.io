@@ -1,0 +1,36 @@
+---
+layout:         null
+title:          "Page Not Found"
+description:    "The page you are looking for has been moved or removed."
+permalink:      /404.html
+sitemap:        false
+lang:           "en"
+---
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta name="robots" content="noindex">
+  {% include header.html %}
+<body>
+  <div class="bs-header" id="content">
+    <div class="container">
+      <h1>404</h1>
+      <p>Page Not Found</p>
+    </div>
+  </div>
+  <div class="container bs-docs-container">
+    <div class="main-content" role="main">
+      <h3 lang="zh-TW">找不到這個頁面</h3>
+      <p lang="zh-TW">您要找的頁面可能已經移動或移除，請從首頁尋找最新的說明文件。</p>
+      <p><a href="{{ site.baseurl }}/zh-tw/">前往 Vpon SDK 繁體中文首頁</a></p>
+      <br>
+      <h3>Page not found</h3>
+      <p>The page may have been moved or removed. Please start from the home page to find the latest documentation.</p>
+      <p><a href="{{ site.baseurl }}/">Go to the Vpon SDK home page</a></p>
+    </div>
+  </div>
+  <br><br>
+  {% include footer.html %}
+  {% include cookie-consent.html %}
+</body>
+</html>

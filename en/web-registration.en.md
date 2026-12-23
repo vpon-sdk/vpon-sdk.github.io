@@ -1,5 +1,5 @@
 ---
-layout:         "ios"
+layout:         "web"
 title:          "Registration"
 lead:           ""
 description:    ""

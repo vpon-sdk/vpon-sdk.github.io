@@ -97,11 +97,10 @@ Name                  | Description                              | Reuqired  | E
 :--------------------:|:----------------------------------------:|:----------:|:------------------------:
 vpon\_ad\_licensy\_key| License Key from Vpon                    | Y         | <font color="red">Fill in with your Vpon License Key</font>
 vpon\_ad\_format      | Format:<br>na                             | Y          | "na"
-vpon\_ad\_test        | Test Ad                                  | N          | 1(Yes)/0(No)<br>Default = "1"
+vpon\_ad\_test        | Test Ad                                  | N          | 1(Yes)/0(No)<br>Default = "0"
 vpon\_na\_layout      | Native Ad layouts                        | N          | Please refer to [Native Ad layouts]. <br>Default = "0"
 vpon\_na\_min         | Size of Main Image<br>(1) 1200x627<br>(2) 627x627 | N          | "1200x627"
 debug                 | Debugging information in console         | N          | true/false<br>Default = "false"
-openTab               | If open a new tab to show ad's contents  | N          | true/false<br>Default = "true"
 ad\_request\_callback | Callback Function for no ad fill         | N          | Please refer to [Callback].
 
 <br>
@@ -313,8 +312,10 @@ Input the Vpon ad tag and the CSS style for Native Ad Layout:
 
 ```html
 <vpon vpon_ad_test="0"
-       vpon_ad_licensy_key="Your License Key for Banner"
-       vpon_ad_format="320x50_mb"
+       vpon_ad_licensy_key="Your License Key"
+       vpon_ad_format="na"
+       vpon_na_layout="0"
+       vpon_na_min="1200x627"
        debug="true"></vpon>
       <script type="text/javascript"  src="https://m.vpon.com/sdk/vpadn-sdk.js"> </script>
 <style>

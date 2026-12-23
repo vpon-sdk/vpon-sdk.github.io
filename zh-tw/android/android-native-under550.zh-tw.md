@@ -58,7 +58,7 @@ public class MainActivity extends AppCompatActivity {
     }
 }
 ```
->**Note:** 如果您想要指定更多投放條件，請參考[進階設定](../advanced)
+>**Note:** 如果您想要指定更多投放條件，請參考[進階設定](../custom-request-params)
 
 ## 建立原生廣告 Layout {#createNativeUI}
 ---
@@ -67,7 +67,7 @@ public class MainActivity extends AppCompatActivity {
 您也可以參考以下 Sample 完成 Layout 的設計：
 
 
-### main_activity.xml
+### activity_main.xml
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -85,14 +85,14 @@ public class MainActivity extends AppCompatActivity {
 </RelativeLayout>
 ```
 
-### native_ad_layout_template.xml
+### layout_native_ad_template.xml
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/ad_container"
+    android:id="@+id/native_ad_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@android:color/white"
@@ -194,10 +194,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onNativeAdLoaded(VponNativeAd.NativeAdData nativeAdData) {
                 setNativeAdDatas(nativeAdData, adContainer);
-                // Set ad datas to your custom ad layout
-                //TODO set native ad datas to view, registerViewForInteraction
-                //TODO VpadnNativeAd.Rating is change to VponNativeAd.NativeAdData.Rating
-                //TODO VponMediaView.setNativeAd(vponNativeAd, localNativeAdData)
+                // Set ad data to your custom ad layout
             }
         });
 
@@ -253,7 +250,7 @@ vponNativeAd.setAdListener(new VponAdListener() {
 
     @Override
     public void onAdLoaded() {
-        // Invoked if receive ad successfully
+        // Invoked if receive ad successfully
     }
     
     @Override
@@ -333,8 +330,6 @@ CallToAction | 需要完整顯示
 :-----------:|:-----------:|
 BodyText     | 最少顯示20個中文字，或不要顯示
 :-----------:|:-----------:|
-SocialContext| 需要完整顯示 <br> *適用於 SDK v4.9.1 及以下版本*
-:-----------:|:-----------:|
 RatingScale  | 5，可能為空值
 :-----------:|:-----------:|
 Rating Min/Max| 1/5，可能為空值
@@ -360,17 +355,11 @@ I/VPON: [::Impression::]  response.code : 200
 ### Sample Code
 如果您想看到完整的串接實例，請參考我們的 [Sample Code]
 
-### 適用於 Vpon SDK v4.9 的串接方法
-如果您想了解 Vpon SDK v4.9.1 或以下版本的串接方法，請參考[原生廣告](../native-under5)
-
 ### 中介服務
 透過中介服務，您的應用程式就能放送眾多廣告來源的廣告，詳細請見說明：
 
 * [使用 AdMob]
-* [使用 MoPub]
 
 [串接說明]: {{site.baseurl}}/zh-tw/android/integration-guide/
 [Sample Code]: {{ site.baseurl }}/zh-tw/android/download/
 [使用 AdMob]: {{ site.baseurl }}/zh-tw/android/mediation/admob/#customevent
-[使用 MoPub]: {{ site.baseurl }}/zh-tw/android/mediation/mopub
-[使用 Smaato]: {{ site.baseurl }}/zh-tw/android/native/mediation/smaato

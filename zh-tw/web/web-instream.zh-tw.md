@@ -46,7 +46,7 @@ Vpon 提供 In-stream 影音廣告，只要您的 App 中有支援 VAST / VPAID 
 <img src="{{site.imgurl}}/instream_04.png" alt="" class="width-600"/>
 完成廣告代碼參數的編輯。內容描述網址為必填項目，請輸入您放置影音播放器的頁面網址
 <img src="{{site.imgurl}}/instream_05.png" alt="" class="width-600"/>
-選擇「繼續」，即會產生廣告代碼。請將廣告代碼加入您的 App Project 中，您將使用這組廣告代碼來請求 In-stream 影音廣告
+選擇「繼續」，即會產生廣告代碼。請將廣告代碼加入您的影音播放器（IMA SDK）的廣告請求設定中，您將使用這組廣告代碼來請求 In-stream 影音廣告
 <img src="{{site.imgurl}}/instream_06.png" alt="" class="width-600"/>
 
 ## 新增影音廣告委刊項
