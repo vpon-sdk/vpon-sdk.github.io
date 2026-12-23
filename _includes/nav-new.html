@@ -21,6 +21,11 @@
    <!-- {% capture link4 %}{{ site.baseurl }}/jp{{page.url}}{% endcapture %} -->
 {% endcase %}
 
+<!-- Link to the home page when the page has no counterpart in that language -->
+{% assign target1 = site.pages | where: "url", link1 | first %}
+{% unless target1 %}{% capture link1 %}{{ site.baseurl }}/{% endcapture %}{% endunless %}
+{% assign target2 = site.pages | where: "url", link2 | first %}
+{% unless target2 %}{% capture link2 %}{{ site.baseurl }}/zh-tw/{% endcapture %}{% endunless %}
 {% assign nav = site.left_nav[page.lang] %}
   <div class="hambg-list visible-xs go-off">
       <ul class="hambg-list-list">
@@ -42,9 +47,9 @@
           <a href="{{ link2 }}">
             <li class="lang-color">繁體中文</li>
           </a>
-          <a href="{{ link3 }}">
+          <!-- <a href="{{ link3 }}">
             <li class="lang-color">简体中文</li>
-          </a>
+          </a> -->
           <!-- <a href="{{ link4 }}">
             <li class="lang-color">日本語</li>
           </a> -->
@@ -109,7 +114,7 @@
         <ul class="dropdown-menu language-dropdown">
           <li><a class="en" href="{{ link1 }}">English</a></li>
           <li><a class="zh-tw" href="{{ link2 }}">繁體中文</a></li>
-          <li><a class="zh-cn" href="{{ link3 }}">简体中文</a></li>
+          <!-- <li><a class="zh-cn" href="{{ link3 }}">简体中文</a></li> -->
           <!-- <li><a class="jp" href="{{ link4 }}">日本語</a></li> -->
         </ul>
       </li>
