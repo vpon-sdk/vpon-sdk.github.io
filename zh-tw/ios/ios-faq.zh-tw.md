@@ -14,7 +14,7 @@ lang: "zh-tw"
 ### 廣告沒有成功展示時的狀況判斷
 ---
 
-當您的應用程式或網站向 Vpon 發出廣告請求而沒有廣告展示時，可能是以下幾種狀況：
+當您的應用程式向 Vpon 發出廣告請求而沒有廣告展示時，可能是以下幾種狀況：
 
 * SERVER_ERROR：廣告請求失敗，表示 Vpon Ad Server 無法回應您的廣告請求，請盡速與 [Vpon FAE] 聯繫
 * NO_FILL：廣告請求成功，但由於當下的廣告檔期安排，暫無廣告回傳，建議可以稍候再進行測試，或是使用測試廣告以確保每次廣告請求都有廣告回傳
@@ -25,9 +25,9 @@ lang: "zh-tw"
 * License Key
 * 發生時間 (含時區)
 * Vpon SDK 版本
-* App 的 Package Name / Bundle ID 與版本，或網站網址
-* 裝置型號與系統版本，或瀏覽器版本
-* 收到的 Log、errorCode 或 Error
+* App 的 Bundle ID 與版本
+* 裝置型號與 iOS 版本
+* 收到的 Log 或 Error
 
 
 # iOS
@@ -77,35 +77,6 @@ Vpon 目前以自訂事件的方式支援 AdMob (Google Ad Manager) Native Ad Me
   * Vpon iOS SDK `5.8.0`
   * Vpon AdMob Adapter `2.2.1`
 
-
-<br>
-
-### 可以利用 Webview 串接 Vpon Web SDK 嗎？
----
-
-您可以透過 Webview 串接 Vpon Web SDK，在串接時，請務必確認以下項目：
-
-* 請在 Vpon 開發者後台申請一組平台為`行動版網頁`的 License Key
-* 請確保 Webview 內的廣告被點擊後，會跳轉至瀏覽器並完整顯示 Landing Page
-
-若您是使用 `WKWebView` 來展示廣告，為確保廣告被點擊後會跳轉至瀏覽器並完整顯示 Landing Page，請務必實作 `WKUIDelegate`。
-
-```objc
-// WKUIDelegate Sample Code
-
-(WKWebView *)webView:(WKWebView *)webView createWebViewWithConfiguration:(WKWebViewConfiguration *)configuration forNavigationAction:(WKNavigationAction *)navigationAction windowFeatures:(WKWindowFeatures *)windowFeatures {
-    if (navigationAction.request.URL) {
-        NSURL *url = navigationAction.request.URL;
-        NSString *urlPath = url.absoluteString;
-        if ([urlPath rangeOfString:@"https://"].location != NSNotFound ||
-            [urlPath rangeOfString:@"http://"].location != NSNotFound) {
-                [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:^(BOOL success) {
-                }];
-            }
-        }
-    return nil;
-}
-```
 
 <br>
 

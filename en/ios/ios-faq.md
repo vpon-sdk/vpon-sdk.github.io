@@ -14,7 +14,7 @@ lang:            "en"
 ### Troubleshooting When No Ads To Show
 ---
 
-When no ad is shown after your application or website sent an ad request to Vpon, it could be one of the situations below:
+When no ad is shown after your application sent an ad request to Vpon, it could be one of the situations below:
 
 * SERVER_ERROR: The ad request was unsuccessful since the server was temporarily unavailable. Please contact [Vpon FAE] if you see this message.
 * NO_FILL: The ad request was successful. But you won't see Vpon ad since there was no appropriate ad to deliver in the period. Please try to send the request later or request our test ads for your testing.
@@ -25,9 +25,9 @@ If you still cannot find out why ads are not showing, please send the informatio
 * License Key
 * Time of occurrence (with time zone)
 * Vpon SDK version
-* Package name / Bundle ID and version of your app, or the URL of your website
-* Device model and OS version, or browser version
-* The Log, errorCode or Error you received
+* Bundle ID and version of your app
+* Device model and iOS version
+* The Log or Error you received
 
 
 # iOS
@@ -77,36 +77,6 @@ Please make sure the SDK and adapter versions you're using meet the requirements
   * Vpon iOS SDK `5.8.0`
   * Vpon AdMob Adapter `2.2.1`
 
-
-<br>
-
-### Can I Integrate Vpon Web SDK To Display Ads In iOS Webview?
----
-
-Yes, and please confirm below items if you're trying to display Vpon ads in iOS Webview:
-
-* Create a new License Key for `Mobile Web` in Vpon Publisher Panel
-* Make sure the Landing Page will be opened in the browser if the ads be clicked
-
-You must implement `WKUIDelegate` to handle the click action if you're trying to display `WKWebView` to display Vpon ads.
-
-
-```objc
-// WKUIDelegate Sample Code
-
-(WKWebView *)webView:(WKWebView *)webView createWebViewWithConfiguration:(WKWebViewConfiguration *)configuration forNavigationAction:(WKNavigationAction *)navigationAction windowFeatures:(WKWindowFeatures *)windowFeatures {
-    if (navigationAction.request.URL) {
-        NSURL *url = navigationAction.request.URL;
-        NSString *urlPath = url.absoluteString;
-        if ([urlPath rangeOfString:@"https://"].location != NSNotFound ||
-            [urlPath rangeOfString:@"http://"].location != NSNotFound) {
-                [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:^(BOOL success) {
-                }];
-            }
-        }
-    return nil;
-}
-```
 
 <br>
 
