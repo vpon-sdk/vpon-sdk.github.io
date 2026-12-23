@@ -257,7 +257,7 @@ private final VponAdListener adListener = new VponAdListener() {
         // The errorCode indicates the specific failure scenario:
         // 0: INTERNAL_ERROR    - Internal SDK exception, data parsing failure, or server error.
         // 1: INVALID_REQUEST   - Incorrect License Key, missing parameters, or invalid dimensions.
-        // 2: NETWORK_ERROR     - No connectivity, DNS failure, or connection timeout (3000ms).
+        // 2: NETWORK_ERROR     - No connectivity, DNS failure, connection timeout, or ad page load failure.
         // 3: NO_FILL           - No inventory available or excluded by sampling (WhiteList) settings.
         // 99: EXCEED_ENDURANCE - Frequency capping or request limit exceeded for specific ad types.
     }
@@ -265,11 +265,6 @@ private final VponAdListener adListener = new VponAdListener() {
     @Override
     public void onAdOpened() {
         // Invoked if the ad was clicked
-    }
-
-    @Override
-    public void onAdLeftApplication() {
-        // Invoked if user leave the app and the current app was backgrounded
     }
 
 };

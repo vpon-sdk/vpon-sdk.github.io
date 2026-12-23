@@ -108,7 +108,7 @@ VponFullScreenContentCallback fullScreenContentCallback = new VponFullScreenCont
     }
     @Override
     public void onAdFailedToShowFullScreenContent(int errorCode) {
-        // Invoked if received ad fail, check this callback to indicates what type of failure occurred
+        // Invoked if the ad failed to show, check the errorCode to see what type of failure occurred
     }
     @Override
     public void onAdImpression() {
