@@ -35,7 +35,7 @@ If you still cannot find out why ads are not showing, please send the informatio
 ### How Can I Check The Status Of An Ad Request?
 ---
 
-You can see Log as below in the developer tools of your browser:
+Please set `debug="true"` in your ad tag and reload the page. You will see Log as below in the Console of your browser's developer tools:
 
 ```
 Vpadn-Status-Code -> -2
