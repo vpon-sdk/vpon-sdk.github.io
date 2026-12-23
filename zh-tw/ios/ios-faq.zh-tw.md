@@ -33,6 +33,30 @@ lang: "zh-tw"
 # iOS
 ---
 
+### 如何確認目前使用的 SDK 版本？
+---
+
+請將 `logLevel` 設為 `.default`，並在 Xcode Console 中以 `<VPON>` 篩選 Log。初始化 SDK 並載入廣告時，會看到類似以下的 Log：
+
+```
+<VPON> [NOTE] SDK Version: v5.8.2
+```
+
+您也可以透過以下方式取得 SDK 版本，回傳的字串會在版本前加上平台代號：
+
+**Objective-C**
+
+```objc
+NSString *version = [VponAdConfiguration sdkVersion]; // vpadn-sdk-i-v5.8.2
+```
+
+**Swift**
+
+```swift
+let version = VponAdConfiguration.sdkVersion() // vpadn-sdk-i-v5.8.2
+```
+
+
 ### 如何確認廣告是否正常展示？
 ---
 

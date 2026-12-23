@@ -33,6 +33,30 @@ If you still cannot find out why ads are not showing, please send the informatio
 # iOS
 ---
 
+### How Can I Check Which SDK Version I Am Using?
+---
+
+Please set `logLevel` to `.default` and filter the Log by `<VPON>` in Xcode Console. You will see Log as below when an ad is loaded after the SDK is initialized:
+
+```
+<VPON> [NOTE] SDK Version: v5.8.2
+```
+
+You can also get the SDK version as below. The returned string has a platform prefix before the version:
+
+**Objective-C**
+
+```objc
+NSString *version = [VponAdConfiguration sdkVersion]; // vpadn-sdk-i-v5.8.2
+```
+
+**Swift**
+
+```swift
+let version = VponAdConfiguration.sdkVersion() // vpadn-sdk-i-v5.8.2
+```
+
+
 ### How Can I Check If The Ad Is Displayed Properly?
 ---
 
