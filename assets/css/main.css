@@ -495,3 +495,15 @@ ol, ul {
   /*color: #fe830e ;*/
   background-color: #f9f9f9;
 }
+
+/* Keep wide tables and long words inside the screen on small devices */
+@media (max-width: 991px) {
+  .main-content {
+    overflow-wrap: break-word;
+  }
+  .main-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
