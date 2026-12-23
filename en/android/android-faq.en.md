@@ -33,6 +33,18 @@ If you still cannot find out why ads are not showing, please send the informatio
 # Android
 ---
 
+### How Can I Check Which SDK Version I Am Using?
+---
+
+Please filter the Log by `tag:VPON` in Logcat. You will see Log as below when your app creates an ad object:
+
+```
+I/VPON: [::SDK-VERSION::]  v5.8.0
+```
+
+> **Note:** The version is not printed again when you call `loadAd()` on the same banner ad object.
+
+
 ### How Can I Check If The Ad Is Displayed Properly?
 ---
 
