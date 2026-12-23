@@ -86,32 +86,6 @@ OnScreen(100.00%) - Overlap(67.59%, android.view.View{df7d81e VFED..C.. ........
 
 若您在導入 Vpon SDK 或展示廣告時發生錯誤，可以參考以下訊息排除問題。
 
-#### Retrofit Library
-
-```
-E/AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
-    java.lang.RuntimeException: An error occurred while executing doInBackground()
-        at android.os.AsyncTask$3.done(AsyncTask.java:353)
-        ...
-     Caused by: java.lang.NoClassDefFoundError: Failed resolution of: Lretrofit2/Retrofit$Builder;
-        at vpadn.bt.a(RestUtil.java:161)
-        at vpadn.af$c.a(VponNativeAdController.java:1747)
-        ...
-     Caused by: java.lang.ClassNotFoundException: Didn't find class "retrofit2.Retrofit$Builder" on path:...
-        at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:125)
-        at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
-        at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
-        ...
-        Suppressed: java.io.IOException: No original dex files found for dex location /data/app/com.lilylee.vpon.vponnative-djN4vBXtkLUW-YF0pezrHQ==/split_lib_resources_apk.apk
-        at dalvik.system.DexFile.openDexFileNative(Native Method)
-        at dalvik.system.DexFile.openDexFile(DexFile.java:353)
-        at dalvik.system.DexFile.<init>(DexFile.java:100)
-        ...
-```
-
-Vpon SDK 內部使用 Retrofit，透過 Gradle 與 Vpon Maven Repository 導入 SDK 時會自動帶入，無需手動加入。此錯誤僅會出現在未透過 Gradle/Maven 解析傳遞相依性的手動匯入方式，請參考 [3rd-party Library 導入說明]。
-
-
 #### min SDK version
 
 ```
@@ -166,7 +140,6 @@ Google Play 近期開始要求 App 對於隱私資料的收集與使用訊息揭
 
 
 [Android SDK 權限說明]: {{site.baseurl}}/zh-tw/android/integration-guide/#加入-permission
-[3rd-party Library 導入說明]: {{site.baseurl}}/zh-tw/android/integration-guide/#3rd-party-library
 [Android 中介服務說明文件]: {{site.baseurl}}/zh-tw/android/mediation/admob/#customevent
 [Android 測試廣告]: {{site.baseurl}}/zh-tw/android/#license-key-for-testing
 [Vpon FAE]: mailto:fae@vpon.com

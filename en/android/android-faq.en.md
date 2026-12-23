@@ -87,32 +87,6 @@ Since that the optional permissions will help us to optimize ad performance and 
 
 Please refer to the instruction below to simply troubleshoot and fix the errors.
 
-#### Retrofit Library
-
-```
-E/AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
-    java.lang.RuntimeException: An error occurred while executing doInBackground()
-        at android.os.AsyncTask$3.done(AsyncTask.java:353)
-        ...
-     Caused by: java.lang.NoClassDefFoundError: Failed resolution of: Lretrofit2/Retrofit$Builder;
-        at vpadn.bt.a(RestUtil.java:161)
-        at vpadn.af$c.a(VponNativeAdController.java:1747)
-        ...
-     Caused by: java.lang.ClassNotFoundException: Didn't find class "retrofit2.Retrofit$Builder" on path:...
-        at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:125)
-        at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
-        at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
-        ...
-        Suppressed: java.io.IOException: No original dex files found for dex location /data/app/com.lilylee.vpon.vponnative-djN4vBXtkLUW-YF0pezrHQ==/split_lib_resources_apk.apk
-        at dalvik.system.DexFile.openDexFileNative(Native Method)
-        at dalvik.system.DexFile.openDexFile(DexFile.java:353)
-        at dalvik.system.DexFile.<init>(DexFile.java:100)
-        ...
-```
-
-Vpon SDK uses Retrofit internally. When integrating via Gradle and Vpon's Maven repository, Retrofit is automatically resolved as a transitive dependency. This error occurs only if the SDK was imported manually without its transitive dependencies—please refer to [Import 3rd-party Library].
-
-
 #### minSdkVersion
 
 ```
@@ -152,7 +126,6 @@ Please try to request Vpon Test Ads for your testing. To display Vpon Test Ads, 
 
 
 [Android SDK Permission Setting]: {{site.baseurl}}/android/integration-guide/#permission
-[Import 3rd-party Library]: {{site.baseurl}}/android/integration-guide/#3rd-party-library
 [Android Mediation Instruction]: {{site.baseurl}}/android/mediation/admob/#customevent
 [Android Test Ads]: {{site.baseurl}}/android/#license-key-for-testing
 [Vpon FAE]: mailto:fae@vpon.com
