@@ -63,5 +63,5 @@ Vpon Web SDK 提供 `use_custom_close` 及 `use_custom_close_id` 參數，用來
 關於 Custom Close Button 的插頁廣告串接實例，請參考我們的 [Sample Code]。
 
 
-[Web - 插頁廣告]:http://wiki.vpon.com/zh-tw/web/interstitial/
+[Web - 插頁廣告]: {{site.baseurl}}/zh-tw/web/interstitial/
 [Sample Code]:{{site.dnldurl}}/Web_IS_CloseBtn_Demo.zip

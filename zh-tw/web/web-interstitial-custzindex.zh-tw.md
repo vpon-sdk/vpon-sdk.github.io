@@ -34,4 +34,3 @@ Vpon Web SDK 提供 `use_custom_z_index` 參數，用來自定義 Vpon 插頁廣
 
 
 ---
-[Web - 插頁廣告]:http://wiki.vpon.com/zh-tw/web/interstitial/
