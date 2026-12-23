@@ -19,7 +19,7 @@ Please make sure you've imported Vpon SDK to your Android Studio project. If not
 
 # Start To Implement Banner Ad
 ---
-Android apps are composed of View objects, such as text areas, buttons and other components. VpadnBanner is simply another View subclass displaying HTML5 ads that triggered by user's touch.
+Android apps are composed of View objects, such as text areas, buttons and other components. VponBanner is simply another View subclass displaying HTML5 ads that triggered by user's touch.
 
 Please follow the steps below to implement Vpon Banner Ad to your application:
 
@@ -67,16 +67,15 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 
->**Note:** If you want to know more about target setting, please refer to [Advanced Setting](../advanced).
+>**Note:** If you want to know more about target setting, please refer to [Advanced Setting](../custom-request-params).
 
 
 ## Implement Banner Ad In Layout
 ---
 You can alse implement Banner Ad in layout.xml
 
-``` xml
+```xml
   <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-      xmlns:vpadn="http://schemas.android.com/apk/lib/com.vpadn.ads"
       android:id="@+id/mainLayout"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
@@ -89,16 +88,17 @@ You can alse implement Banner Ad in layout.xml
 
           <!-- Implement Vpon Banner Ad As Below -->
           <com.vpon.ads.VponBanner
-            xmlns:ads="http://schemas.android.com/apk/res-auto"
-            android:id="@+id/banner"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            vpon:adSize="SMART_BANNER"
-            vpon:bannerId= "License Key"/>
+              xmlns:vpon="http://schemas.android.com/apk/res-auto"
+              android:id="@+id/banner"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              vpon:adSize="BANNER"
+              vpon:bannerId="License Key"/>
+      </RelativeLayout>
   </LinearLayout>
 ```
 
-> **Not:e** Please replace the parameter of ads:bannerId with your License Key
+> **Note:** Please replace the parameter of vpon:bannerId with your License Key
 
 
 ## Implement AdListener
@@ -163,7 +163,7 @@ protected void onDestroy() {
 
 # Vpon Banner Size
 ---
-Vpon Banner supports three tablet-only banner sizes in addition to the 320x50 shown on phones:
+Vpon Banner supports the following banner sizes:
 
 |      Size (WxH)            | Description    |  VponAdSize Constant            |
   :------------------------: | :-------------:| :-----------------------------:
@@ -201,8 +201,5 @@ I/VPON: [::Impression::]  response.code : 200
 
 ### Sample Code
 Please refer to our [Sample Code] for a complete integration sample.
-
-### Integration Guide For Vpon SDK v4.9
-Please refer to [Banner Ad Integration Guide](../banner-under5) if you want to know more about the integration that compatible with Vpon SDK v4.9 and below version.
 
 [Sample Code]: ../download/

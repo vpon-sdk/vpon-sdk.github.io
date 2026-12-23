@@ -21,7 +21,7 @@ Vpon 橫幅廣告 (Banner) 是利用畫面的一小部分展示廣告來吸引�
 ---
 Android 應用程式由 View 物件所組成，也就是以文字區域和按鈕等控制項的形式向使用者呈現的 Java 執行個體。VponBanner 是一種 View 子類別，用來顯示由使用者點擊觸發的小型 HTML5 廣告。
 
-和所有的 View 一樣，VpadnBanner 可以使用 Java 撰寫，也可以用 XML 編寫。以下為所需步驟：
+和所有的 View 一樣，VponBanner 可以使用 Java 撰寫，也可以用 XML 編寫。以下為所需步驟：
 
 1. 匯入 com.vpon.ads.*
 2. 宣告 VponBanner，並指定 License Key
@@ -67,15 +67,14 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 
->**Note:** 如果您想要指定更多投放條件，請參考[進階設定](../advanced)
+>**Note:** 如果您想要指定更多投放條件，請參考[進階設定](../custom-request-params)
 
 ### 在 layout 中編寫橫幅廣告
 ---
 您也可以直接在 layout 中定義橫幅廣告：
 
-``` xml
+```xml
   <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-      xmlns:vpadn="http://schemas.android.com/apk/lib/com.vpadn.ads"
       android:id="@+id/mainLayout"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
@@ -88,16 +87,17 @@ public class MainActivity extends AppCompatActivity {
 
           <!-- Implement Vpon Banner Ad As Below -->
           <com.vpon.ads.VponBanner
-            xmlns:ads="http://schemas.android.com/apk/res-auto"
-            android:id="@+id/banner"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            vpon:adSize="SMART_BANNER"
-            vpon:bannerId= "License Key"/>
+              xmlns:vpon="http://schemas.android.com/apk/res-auto"
+              android:id="@+id/banner"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              vpon:adSize="BANNER"
+              vpon:bannerId="License Key"/>
+      </RelativeLayout>
   </LinearLayout>
 ```
 
->**Note**：請記得將 ads:bannerId 改為您的 License Key
+>**Note**：請記得將 vpon:bannerId 改為您的 License Key
 
 
 
@@ -200,9 +200,6 @@ I/VPON: [::Impression::]  response.code : 200
 
 ### Sample Code
 如果您想看到完整的串接實例，請參考我們的 [Sample Code]
-
-### 適用於 Vpon SDK v4.9 的串接方法
-如果您想了解 Vpon SDK v4.9.1 或以下版本的串接方法，請參考[橫幅廣告](../banner-under5)
 
 
 [串接說明]: {{site.baseurl}}/zh-tw/android/integration-guide/

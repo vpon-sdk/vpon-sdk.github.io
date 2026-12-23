@@ -68,8 +68,10 @@ lang:           "zh-tw"
 
 | <b>Type of Data</b> | <b>Description</b> | <b>Data Collected</b> | <b> Data Shared | <b>Data Usage</b> |
 |:--------------------|:-------------------|:----------------------|:----------------|:------------------|
-| 相片 | 使用者的相片。 | Y <br> 暫時性處理資料 | N | 廣告或行銷 (由使用者同意) <br>於特殊廣告體驗內會使用 |
-| 影片 | 使用者的影片。 | Y <br> 暫時性處理資料 | N | 廣告或行銷 (由使用者同意) <br>於特殊廣告體驗內會使用 |
+| 相片 | 使用者的相片。 | N | N | |
+| 影片 | 使用者的影片。 | N | N | |
+
+> **Note**：Vpon SDK 不讀取、也不上傳使用者的相片或影片；部分 MRAID 素材可能請求將廣告圖片儲存至裝置相簿（僅寫入，資料不會離開裝置）。
 
 ## 音訊檔案
 
@@ -129,5 +131,5 @@ lang:           "zh-tw"
 
 
 [Google Play 的政策更新]: https://support.google.com/googleplay/android-developer/answer/10787469?hl=zh-Hant#
-[自定義廣告請求參數]: https://wiki.vpon.com/zh-tw/android/advanced/
+[自定義廣告請求參數]: {{site.baseurl}}/zh-tw/android/custom-request-params/
 [Google Play 廣告政策]: https://support.google.com/googleplay/android-developer/answer/9857753?hl=zh-Hant
