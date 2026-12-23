@@ -14,7 +14,7 @@ lang:           "en"
 ### Troubleshooting When No Ads To Show
 ---
 
-When no ad is shown after your application or website sent an ad request to Vpon, it could be one of the situations below:
+When no ad is shown after your application sent an ad request to Vpon, it could be one of the situations below:
 
 * SERVER_ERROR: The ad request was unsuccessful since the server was temporarily unavailable. Please contact [Vpon FAE] if you see this message.
 * NO_FILL: The ad request was successful. But you won't see Vpon ad since there was no appropriate ad to deliver in the period. Please try to send the request later or request our test ads for your testing.
@@ -25,9 +25,9 @@ If you still cannot find out why ads are not showing, please send the informatio
 * License Key
 * Time of occurrence (with time zone)
 * Vpon SDK version
-* Package name / Bundle ID and version of your app, or the URL of your website
-* Device model and OS version, or browser version
-* The Log, errorCode or Error you received
+* Package name and version of your app
+* Device model and Android version
+* The Log and errorCode you received
 
 
 # Android

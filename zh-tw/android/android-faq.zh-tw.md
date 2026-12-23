@@ -14,7 +14,7 @@ lang:           "zh-tw"
 ### 廣告沒有成功展示時的狀況判斷
 ---
 
-當您的應用程式或網站向 Vpon 發出廣告請求而沒有廣告展示時，可能是以下幾種狀況：
+當您的應用程式向 Vpon 發出廣告請求而沒有廣告展示時，可能是以下幾種狀況：
 
 * SERVER_ERROR：廣告請求失敗，表示 Vpon Ad Server 無法回應您的廣告請求，請盡速與 [Vpon FAE] 聯繫
 * NO_FILL：廣告請求成功，但由於當下的廣告檔期安排，暫無廣告回傳，建議可以稍候再進行測試，或是使用測試廣告以確保每次廣告請求都有廣告回傳
@@ -25,9 +25,9 @@ lang:           "zh-tw"
 * License Key
 * 發生時間 (含時區)
 * Vpon SDK 版本
-* App 的 Package Name / Bundle ID 與版本，或網站網址
-* 裝置型號與系統版本，或瀏覽器版本
-* 收到的 Log、errorCode 或 Error
+* App 的 Package Name 與版本
+* 裝置型號與 Android 版本
+* 收到的 Log 與 errorCode
 
 
 # Android
